@@ -24,6 +24,8 @@ Aviso de uso: esta skill auxilia a revisão crítica de artigos, mas não substi
    - Em ambos os modos, é terminantemente proibido emitir checagens que deram certo ("Sem erro", "Confere", "Consistente", "Verificação OK") como achado.
 8. **Disciplina de recálculo (`recomputed_value`):** O campo `recomputed_value` deve conter estritamente o valor correto divergente calculado pelo motor, nunca ecoando o valor declarado pelo autor. Se não houver divergência recalculada ou se não for numérico, use `null`.
 
+Modo sem execução. Quando não houver ambiente com Python e motores disponível, a skill não emite `CONFIRMADO`. Os achados que dependeriam de cálculo ficam como `NAO_VERIFICADO`, com a declaração "motor não executado" e a lista do que falta para verificar.
+
 ## Protocolo
 
 1. **Receber e identificar.** Tipo de documento (tex, docx, pdf, md, txt), domínio, e arquivos associados (código, tabelas, figuras).

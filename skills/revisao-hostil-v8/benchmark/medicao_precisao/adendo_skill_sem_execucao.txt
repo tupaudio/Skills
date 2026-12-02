@@ -1,0 +1,6 @@
+ADENDO (alteração do SKILL.md após os congelamentos v0.8 a v0.10-C4)
+1. A alteração inseriu o parágrafo "Modo sem execução" após a Regra 8. Nenhuma regra foi alterada nem renumerada.
+2. SHA-256 do SKILL.md antes: 5213880126d4608e3b06e68f0f465a06c5e906ca32d9bc47eab09d283d052287. Depois: 8ff6c7944401f226a888b095349f3623f51318d4263f2387d66754a478f2cafa.
+3. Os congelamentos anteriores (registro_skill_v08.txt, congelamento_v09.txt e demais que citam o SKILL.md) registram o hash 5213880126d4608e3b06e68f0f465a06c5e906ca32d9bc47eab09d283d052287. Esses registros não são alterados. Este adendo é a referência para a versão atual.
+4. A alteração é posterior à medição. Não altera nenhum resultado já gravado (lote, resultados de C6, sanidade, adendos de execução).
+5. A declaração "qualquer alteração do SKILL.md gera versão diferente da testada" (declaracao_registro_v07.txt) continua válida: a versão testada é 5213880126d4608e3b06e68f0f465a06c5e906ca32d9bc47eab09d283d052287; esta é a versão de uso posterior, sem medição nova.
