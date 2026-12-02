@@ -4,7 +4,7 @@ Consolidação das correções, limites defensivos e fortalecimento dos 21 motor
 
 ---
 
-## v8.1.0 (pendente de release)
+## v8.1.0
 
 ### Limitações conhecidas
 
