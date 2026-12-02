@@ -1,0 +1,10 @@
+Data/Hora (sistema): 2026-11-29T16:29:43-03:00
+Motivo: v0.7: B14 fechado (formato, execuções, saída, agregação); v0.6 preservado
+HEAD: 3f0b8d0
+SHA-256:
+  PROTOCOLO.md : 0ab36f07f4e87e0d03f03da3fafb95ac6e6646a6000282b550a0220b53be0586
+  PROTOCOLO_v06.md : 125551bc4670b396bba5bb04108f7a7fd9ba46088fb88dcb0e884a732c1a7827
+  manifesto_piloto_v05.csv : 10a6c861d7c96591b133da78d30846ba776f6a4a0fc831e5fa1aa566995544cd
+  excluidos_v05.csv : 9546263d8dca9c4292cc623137dd3be3c1415a672d5472c9665d77ae4008e430
+  amostra_anterior_v05.csv : 8012c3f6021d23f2084f8842bbd22d7c5158b1eeeb3ba96feeab9d5fe589e4a6
+  congelamento_piloto_v06.txt : 98538f54f1dc0a864a1d626d6ac273d6280aa6fc95e83bdf4eaf0bb099046be8

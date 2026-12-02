@@ -1,0 +1,8 @@
+Data/Hora (sistema): 2026-11-29T17:12:12-03:00
+HEAD: 3f0b8d0
+Versão da skill testada: SKILL.md do working tree, não commitado, copiado para prompt_skill_v07.txt. Confirmação do pesquisador. Regra de agregação do B14 (falso positivo se pelo menos uma das 3 execuções gerar CONFIRMADO classificado como falso positivo pelos dois avaliadores) confirmada pelo pesquisador. Executor declarado: GPT-OSS 120B, via UI, fora do Antigravity. Não verificado pelo Antigravity.
+SHA-256:
+  prompt_skill_v07.txt : e068ef8d144495303ba027c9832ae30e2e182d6c03b4e181ddaea4f947e53c51
+  SKILL.md : e068ef8d144495303ba027c9832ae30e2e182d6c03b4e181ddaea4f947e53c51
+  PROTOCOLO.md : 0ab36f07f4e87e0d03f03da3fafb95ac6e6646a6000282b550a0220b53be0586
+  congelamento_piloto_v07.txt : aa64b1cb53ae37a4c50b50ccf48d7d7487097e0fafbdb7b2874b3cd2f4bed567

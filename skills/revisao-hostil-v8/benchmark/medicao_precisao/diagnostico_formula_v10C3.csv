@@ -1,0 +1,21 @@
+id,entrada_json,valor_reportado,valor_ref,residuo_referencia,residuo_motor,status_motor,diferenca_residuos
+C076,"{""operation"":""formula"",""lhs"":""7*x + 4"",""rhs"":""71.69"",""substitutions"":{""x"":9.67}}",9.67,0,0.000e+00,1.776e-15,discrepancy_detected,1.776e-15
+C077,"{""operation"":""formula"",""lhs"":""6*x + 9"",""rhs"":""39.36"",""substitutions"":{""x"":5.06}}",5.06,0,0.000e+00,1.776e-15,discrepancy_detected,1.776e-15
+C078,"{""operation"":""formula"",""lhs"":""6*x + 4"",""rhs"":""79.96"",""substitutions"":{""x"":12.66}}",12.66,1.42108547152e-14,1.421e-14,7.105e-15,discrepancy_detected,7.105e-15
+C079,"{""operation"":""formula"",""lhs"":""4*x + 2"",""rhs"":""31.08"",""substitutions"":{""x"":7.27}}",7.27,0,0.000e+00,3.782e-124,discrepancy_detected,3.782e-124
+C080,"{""operation"":""formula"",""lhs"":""6*x + 7"",""rhs"":""27.94"",""substitutions"":{""x"":3.49}}",3.49,0,0.000e+00,3.782e-124,discrepancy_detected,3.782e-124
+C081,"{""operation"":""formula"",""lhs"":""3*x + 4"",""rhs"":""44.92"",""substitutions"":{""x"":13.64}}",13.64,0,0.000e+00,7.564e-124,discrepancy_detected,7.564e-124
+C082,"{""operation"":""formula"",""lhs"":""7*x + 5"",""rhs"":""24.18"",""substitutions"":{""x"":2.74}}",2.74,0,0.000e+00,1.776e-15,discrepancy_detected,1.776e-15
+C083,"{""operation"":""formula"",""lhs"":""6*x + 7"",""rhs"":""79.78"",""substitutions"":{""x"":12.13}}",12.13,0,0.000e+00,3.553e-15,discrepancy_detected,3.553e-15
+C084,"{""operation"":""formula"",""lhs"":""3*x + 1"",""rhs"":""18.49"",""substitutions"":{""x"":5.83}}",5.83,3.5527136788e-15,3.553e-15,1.776e-15,discrepancy_detected,1.776e-15
+C085,"{""operation"":""formula"",""lhs"":""8*x + 9"",""rhs"":""114.76"",""substitutions"":{""x"":13.22}}",13.22,0,0.000e+00,1.513e-123,discrepancy_detected,1.513e-123
+C086,"{""operation"":""formula"",""lhs"":""8*x + 2"",""rhs"":""59.44"",""substitutions"":{""x"":7.18}}",7.18,0,0.000e+00,7.564e-124,discrepancy_detected,7.564e-124
+C087,"{""operation"":""formula"",""lhs"":""3*x + 8"",""rhs"":""33.53"",""substitutions"":{""x"":8.51}}",8.51,0,0.000e+00,1.776e-15,discrepancy_detected,1.776e-15
+C088,"{""operation"":""formula"",""lhs"":""2*x + 2"",""rhs"":""18.24"",""substitutions"":{""x"":8.12}}",8.12,0,0.000e+00,3.782e-124,discrepancy_detected,3.782e-124
+C089,"{""operation"":""formula"",""lhs"":""2*x + 1"",""rhs"":""5.28"",""substitutions"":{""x"":2.14}}",2.14,0,0.000e+00,9.455e-125,discrepancy_detected,9.455e-125
+C090,"{""operation"":""formula"",""lhs"":""6*x + 1"",""rhs"":""15.16"",""substitutions"":{""x"":2.36}}",2.36,0,0.000e+00,8.882e-16,discrepancy_detected,8.882e-16
+C091,"{""operation"":""formula"",""lhs"":""2*x + 3"",""rhs"":""27.26"",""substitutions"":{""x"":12.13}}",12.13,0,0.000e+00,3.782e-124,discrepancy_detected,3.782e-124
+C092,"{""operation"":""formula"",""lhs"":""2*x + 1"",""rhs"":""11.5"",""substitutions"":{""x"":5.25}}",5.25,0,0.000e+00,1.891e-124,discrepancy_detected,1.891e-124
+C093,"{""operation"":""formula"",""lhs"":""7*x + 7"",""rhs"":""33.11"",""substitutions"":{""x"":3.73}}",3.73,0,0.000e+00,4.441e-16,discrepancy_detected,4.441e-16
+C094,"{""operation"":""formula"",""lhs"":""6*x + 9"",""rhs"":""33.24"",""substitutions"":{""x"":4.04}}",4.04,0,0.000e+00,1.776e-15,discrepancy_detected,1.776e-15
+C095,"{""operation"":""formula"",""lhs"":""4*x + 2"",""rhs"":""20.12"",""substitutions"":{""x"":4.53}}",4.53,0,0.000e+00,3.782e-124,discrepancy_detected,3.782e-124

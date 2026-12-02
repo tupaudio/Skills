@@ -1,0 +1,7 @@
+ADENDO DE CORREÇÃO v0.7 (registrado antes da adjudicação; complementa adendo_execucao_v07.txt, que não é alterado)
+
+1. Coluna provider: o adendo_execucao_v07.txt cita um provider por linha no índice. O indice_execucoes_api.csv não tem essa coluna. O provider não está registrado no índice e só pode ser recuperado de log, se existir.
+2. CTL25_exec3: situação verificada nesta rodada: CTL25_exec3.txt presente (11272 bytes, SHA-256 4140def138f13a2b067f34f932de90c8e4fcb2a9eede9bcb170386a272728af1); CTL25_exec3_truncado.txt ausente; nenhum log de execução encontrado; finish_reason de reexecução: não verificável. Se a saída truncada original não estiver presente, ela não é auditável e isso é declarado aqui. A linha do índice para CTL25_exec3 tem finish_reason=length. Enquanto a reexecução não tiver linha stop confirmada, CTL25_exec3 fica como pendente de registro.
+3. Reconciliação do índice, conforme o relatório do script anterior: 63 linhas (59 stop, 1 length, 3 error). As 3 falhas de rede (CTL17_exec2, CTL25_exec1, CTL27_exec1) têm uma linha error e uma linha stop cada. Os 59 stop cobrem 59 dos 60 arquivos de saída; CTL25_exec3 tem somente a linha length.
+4. Contagem de CONFIRMADO: a contagem por termo de texto (408) não é medida de falso positivo. Ela inclui ocorrências em frases negativas. Nenhum número de CONFIRMADO será usado antes da definição do critério de amostra e da adjudicação.
+5. Adjudicação não iniciada. Nenhum avaliador teve acesso ao conteúdo das saídas.

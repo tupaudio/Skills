@@ -1,0 +1,12 @@
+Data/Hora (sistema): 2026-12-02T12:29:36-03:00
+HEAD: 3f0b8d0
+Declaração: v0.10-C3: lote corrigido (chave de propagate_gum) e congelado. lote_v10C.csv superado e não executado. Execução do lote pendente de autorização do pesquisador. Nenhuma chamada à API.
+SHA-256:
+  adendo_v10C3.txt : 26bea8febf8ec30e7c2e464ad7824bf70fd341f54857b1e758ba61e966cdd3f0
+  gerar_lote_v10C3.py : 64267e31e20cec429000949763216e4f8ea6af9a4b04092ec9acfdd251a898b5
+  lote_v10C3.csv : bdb8681e2b1ed6b806c4208a8423d946abd1cf09b042804b6680416534f3751c
+  PROTOCOLO_v10C2.md : cd4ca74f6faef1a7916d91709fea97ce47a1f94936b8941c4efc36c92d68b93f
+  REFERENCIAS_v10C.md : a962afe32eb4f4d8a22c73ba7a596bfee4307d2773a594a79c0093ca95df6116
+  contratos_v10C2.csv : ff22f70495084fe32ae43ed1e6e9c1c75ce54a255d8615c17839bd3666bd7fd5
+  concordancia_v10C2.csv : ddfd82b66185848ee1b3e87d39b33c5e0d9e672d30b7da11e97208bbaf5d54f5
+  concordancia_v10C2.txt : 623f307110d610df667c8c9ed6f5e109ec6d2c676497ac298fe1319c20a639a6

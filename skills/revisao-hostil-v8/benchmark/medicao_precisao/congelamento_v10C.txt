@@ -1,0 +1,7 @@
+Data/Hora (sistema): 2026-12-02T11:29:42-03:00
+HEAD: 3f0b8d0
+Declaração: v0.10-C: protocolo rascunhado e aprovado pelo pesquisador, ainda não congelado para execução. Lista de casos, geração e execução de motores não iniciadas. Nenhuma chamada à API. Versões de referência a registrar no ambiente de execução: scipy e numpy.
+Ambiente Antigravity: scipy 1.18.1, numpy 2.5.4
+SHA-256:
+  adendo_v092B.txt : 93160f7cc1fcfd5878e0e8673945d07a919a2a2b4a708757307a9bdc46669b0c
+  PROTOCOLO_v10C.md : f8bb95faa3cf94c2aa65a0a2ba331a4f87e53b4ed6f3ef1ab7f0f23c67969b19

@@ -1,0 +1,43 @@
+ADENDO v0.8-B (registrado antes de qualquer adjudicação)
+
+Status. O piloto v0.8 é encerrado sem a etapa P4. Motivo: limitação de cobertura. A contribuição do schema não foi separada da contribuição da amostra.
+
+Índice (indice_extracao_v08.csv, 134 linhas; SHA-256 c9d41a7c32b47a9d8b975d6f347c09c3d928e70354dc72a38b193c78a4e54ab7, conferido).
+
+GPT-OSS 120B (openai/gpt-oss-120b): 60 valido com json_valido=sim.
+
+Nemotron 3.5 Lightning (nvidia/nemotron-3.5-lightning:free): 41 valido com json_valido=sim; 19 valido com json_valido=nao; 13 falha_rede (HTTP 429, reexecutadas).
+
+DeepSeek (deepseek/deepseek-v4-pro): 1 falha_rede (ver item 6).
+
+Total de valido: 120.
+
+Reparo local (P2, ADENDO v0.8-A, item 4). Das 19 respostas com json_valido=nao, 12 foram recuperadas pelo reparo (cercas Markdown e vírgula final) e resultaram em []. 7 permaneceram inválidas (Extra data).
+
+Payloads (payloads_validados_v08.csv, 121 linhas; SHA-256 e776bbec9162485d53e0e7ed92cd3f83e944cae90bfcbe7343d347d3f3ecef4e, conferido).
+
+98 valido_vazio com json_reparado=nao (60 GPT-OSS e 38 Nemotron).
+
+12 valido_vazio com json_reparado=sim (Nemotron).
+
+11 schema_invalido (Nemotron).
+
+Composição das 61 linhas do Nemotron: 50 respostas []; 7 respostas com Extra data (uma linha por execução); 4 itens em 3 execuções, sendo que CTL08 exec 2 tem 2 itens. Total: 60 execuções, 61 linhas.
+
+Respostas []: 110. Payloads executáveis: 0.
+
+P3. Nenhum payload chegou à chamada de motor. Nenhum CONFIRMADO de motor foi gerado. Um teste sintético de fiação (t_test_independent, valores inventados) confirmou que o motor é chamado e retorna discrepância quando recebe entrada válida. A fiação não é a causa.
+
+Linha falha_rede do DeepSeek. Campos: http vazio e erro=URLError (erro de conexão). Não é o HTTP 402 que foi registrado na conversa: esse retorno interrompe a execução sem gravar linha no índice. A causa exata da linha não foi verificada. Ela não é usada em nenhuma conclusão.
+
+Causa (hipótese, não verificada). Das 36 operações de payload_schema_v08.json, 17 exigem dados brutos por participante ou observação, 5 aceitam estatísticas resumidas e 14 não dependem de dados do estudo. Os controles foram selecionados por completude do texto, não por presença de dados brutos; essa característica não foi verificada. A hipótese de erro de leitura do campo reasoning foi descartada: o script lê apenas choices[0].message.content, e [] é tratado como resposta válida.
+
+Limitação. Não é possível separar a contribuição do schema da contribuição da amostra.
+
+Troca do extrator comparativo. O DeepSeek foi substituído pelo Nemotron 3.5 Lightning após o retorno HTTP 402 registrado na conversa. A troca foi decidida antes da análise do conteúdo. Critério: disponibilidade por API sem custo e família distinta dos adjudicadores. Declaração do pesquisador: confirmada.
+
+Parâmetros. MAX_REEXEC_CONTEUDO = 1. Truncamentos: 0. Saídas com conteúdo vazio: 0. Respostas [] não foram tratadas como vazias.
+
+Script. executar_pipeline_v08.py, SHA-256 3b4f426293dc7038aaecc0a4dca83aea080a753500610fbe60ad5a06fab33bf9, conferido por Get-FileHash em 2026-11-29. A única alteração em relação à versão congelada foi incluir o Nemotron em EXTRATORES. Declaração do pesquisador.
+
+Efeito sobre a medição. Nenhum resultado desta versão é reportado como medida de especificidade, precisão, recall ou κ. Nenhum dado v0.8 é usado como evidência na v0.9. Os 20 controles da v0.5 ficam como registro histórico.

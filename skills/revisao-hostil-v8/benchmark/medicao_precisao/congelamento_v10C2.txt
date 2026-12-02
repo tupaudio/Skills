@@ -1,0 +1,10 @@
+Data/Hora (sistema): 2026-12-02T11:38:14-03:00
+HEAD: 3f0b8d0
+Ambiente: scipy 1.18.1, numpy 2.5.4
+Declaração: v0.10-C2: referências, contratos e lote gerados sem execução de motor. Teste de concordância (C6) e execução pendentes de autorização do pesquisador. Nenhuma chamada à API.
+SHA-256:
+  PROTOCOLO_v10C2.md : cd4ca74f6faef1a7916d91709fea97ce47a1f94936b8941c4efc36c92d68b93f
+  REFERENCIAS_v10C.md : a962afe32eb4f4d8a22c73ba7a596bfee4307d2773a594a79c0093ca95df6116
+  contratos_v10C2.csv : ff22f70495084fe32ae43ed1e6e9c1c75ce54a255d8615c17839bd3666bd7fd5
+  gerar_lote_v10C.py : 4e2619b0569a37be64f99626239f0d3d89011c86cf3d2b4b67e1ab3bbbb9a5a3
+  lote_v10C.csv : 5341b32f7b892b59857470c2f27107080294648abfb80de1a399948094060c22

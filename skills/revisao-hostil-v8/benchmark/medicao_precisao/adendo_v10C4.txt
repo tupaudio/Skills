@@ -1,0 +1,8 @@
+ADENDO v0.10-C4 (registrado antes de qualquer execução de motor em formula)
+1. Motivo: em v0.10-C3, formula teve 20/20 negativos com discrepancy_detected. Diagnóstico (diagnostico_formula_v10C3.txt): o gerador usava equação pontual (solução em x*), e o motor testa identidade simbólica. Não é diferença numérica.
+2. Alteração declarada POSTERIOR aos resultados de v0.10-C3. A definição anterior de formula (solução pontual) fica registrada como diagnóstico. Os resultados de v0.10-C3 para formula ficam preservados e não são apagados.
+3. Nova definição: formula verifica identidade. Negativo = identidade verdadeira; positivo = termo constante deslocado em 10% de b. Referência: resíduo numérico em 5 valores de x, semente 20261202, tolerância 1e-9.
+4. Diferenças entre lotes: 6 operacoes nao-formula: 150/150 linhas identicas (diferencas=0); formula: 25/25 linhas diferentes.
+5. O C6 anterior de formula comparou resíduos numéricos e não a decisão do motor. Não vale como concordância. Novo C6 para formula pendente de autorização separada do pesquisador.
+6. A medição de formula é de baixo valor como medida de precisão: identidade algébrica é tarefa trivial para motor simbólico. Declarado no C9.
+7. Execução do lote v10C4: não autorizada nesta versão.

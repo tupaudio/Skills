@@ -1,0 +1,7 @@
+Data/Hora (sistema): 2026-12-02T00:47:32-03:00
+HEAD: 3f0b8d0
+Declaração: v0.9: protocolo e prompt do adjudicador congelados antes dos testes de sanidade. Testes e corpus ainda não executados.
+SHA-256:
+  PROTOCOLO_v09.md : e3736d3b72ff8c87e18e5d5fd17b17b23c966f8bdb657ef65cfde2d9cbe06fd3
+  prompt_adjudicador_v09.txt : ec90ef980b5c9fa5a879ad000dd03398e92fda678b1b3237e4c9a2036f2fc615
+  teste_sanidade_v09.py : 984e8c1bc5ad9e2e6cc31ce5298353d47359135ddea51d8aeb000b14cc45d120

@@ -1,0 +1,10 @@
+Data/Hora (sistema): 2026-12-02T10:27:20-03:00
+HEAD: 3f0b8d0
+Declaração: v0.9.1: protocolo, casos corrigidos e script congelados antes de qualquer chamada à API. Sanidade, ping, corpus e piloto ainda não executados.
+SHA-256:
+  adendo_sanidade_v09.txt : c763e274d7b4defd66da57d269a6c1c47d7c039615939353ac47a7959b780238
+  casos_sanidade_v091.json : 9c3e7bf1fc0942fb98b0787ec5f5b9a2fc6a2360bcda40067777f716cac68dd2
+  teste_sanidade_v091.py : b3c3bd1736c2fa1b588c40287f58fb015b1a35e7070968a7243ec424e4ccc527
+  PROTOCOLO_v091.md : 500196b8b271be4fe0cbd54a8c9a346e1f5dc55678f98a5febd570b3d49e0262
+  prompt_adjudicador_v09.txt : ec90ef980b5c9fa5a879ad000dd03398e92fda678b1b3237e4c9a2036f2fc615
+  orcamento_v091.txt : 233641c0db5602024cb25c1b64a2aa44ba0bd4612457052773b269f7786f9e4c

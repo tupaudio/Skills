@@ -1,0 +1,15 @@
+ADENDO v0.9.2-B (encerramento da medição com adjudicação por LLM).
+
+Sanidade v0.9.2 (sanidade_v091/indice_sanidade_v091.csv, SHA-256 8993399629e3c2748df62e554b0bcde9fe3647a5ef2a4ff6c04ebb30fccec09d, informado pelo pesquisador, não verificado pelo Antigravity). E1 openai/gpt-oss-120b: 3/3, aprovado. E2 deepseek/deepseek-v4.1-flash: 3/3, aprovado. AD1 anthropic/claude-sonnet-5.5: 9/12, reprovado (K2: q1=parcial em 3 de 3). AD2 google/gemini-4-neon: 3/12, reprovado (K2 a K4: finish_reason=length com max_tokens=2000).
+
+Ping do Gemini (sanidade_v091/ping_gemini.txt): google/gemini-4-neon, provider Google, finish_reason=stop, sem HTTP 402.
+
+Decisão. A medição com adjudicação por LLM é encerrada. Nenhum adjudicador atendeu ao critério pré-registrado. Nenhuma nova versão de sanidade será executada nesta medição.
+
+Diagnóstico (não usado como critério). Em K2, o sample_b do payload difere do bloco. Com max_tokens=2000 e raciocínio ativo, o Gemini foi truncado em K2 a K4.
+
+Efeito. Nenhuma especificidade, precisão ou κ é reportada. Os resultados da extração não são usados como medida de FP.
+
+Orçamento. Usage em /api/v1/key antes do encerramento: 0,519239224 USD. Baseline (orcamento_v091.txt): 0,119916466 USD. Gasto novo desde o baseline: 0,399322758 USD. Teto: 10,00 USD. Dentro do teto.
+
+Próxima etapa. Camada C (motores Python sobre casos negativos sintéticos), em protocolo separado (v0.10-C).

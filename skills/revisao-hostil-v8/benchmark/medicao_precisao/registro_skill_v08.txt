@@ -1,0 +1,5 @@
+Data/Hora (sistema): 2026-11-29T22:14:14-03:00
+HEAD: 3f0b8d0
+SHA-256 antigo (v0.7): e068ef8d144495303ba027c9832ae30e2e182d6c03b4e181ddaea4f947e53c51
+SHA-256 novo (v0.8): 5213880126d4608e3b06e68f0f465a06c5e906ca32d9bc47eab09d283d052287
+Declaração: v0.8: regra 3 alterada e aviso de revisão humana incluídos. Versão v0.7 preservada em prompt_skill_v07.txt.

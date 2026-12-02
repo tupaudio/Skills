@@ -1,0 +1,623 @@
+{
+  "nota": "Casos 100% ficticios para regressao de uso pratico dos motores deterministicos. Nao mede precisao nem recall.",
+  "cases": [
+    {
+      "id": "V01",
+      "grupo": "erro_plantado",
+      "motor": "motor_matematico",
+      "operacao": "plug_in",
+      "descricao": "Potencia eletrica com erro plantado: tensao=220, corrente=5, reportado=1200 (correto 1100).",
+      "payload": {
+        "operation": "plug_in",
+        "expression": "tensao * corrente",
+        "substitutions": {
+          "tensao": 220,
+          "corrente": 5
+        },
+        "reported_value": 1200
+      },
+      "esperado": {
+        "envelope_status": "COM_ACHADOS",
+        "item_status": "discrepancy_detected",
+        "n_achados": 1,
+        "estados_achados": ["CONFIRMADO"],
+        "calculated_value": 1100.0
+      }
+    },
+    {
+      "id": "V02",
+      "grupo": "referencia",
+      "motor": "motor_dimensional",
+      "operacao": "convert_unit",
+      "descricao": "Calculo de referencia (1000 m -> 1.0 km): o motor nao compara com valor reportado; a comparacao com o manuscrito e feita por quem le a saida.",
+      "payload": {
+        "operation": "convert_unit",
+        "value": 1000,
+        "from_unit": "m",
+        "to_unit": "km"
+      },
+      "esperado": {
+        "envelope_status": "OK",
+        "item_status": "ok",
+        "n_achados": 0,
+        "estados_achados": [],
+        "converted_value": 1.0
+      }
+    },
+    {
+      "id": "V03",
+      "grupo": "erro_plantado",
+      "motor": "motor_dimensional",
+      "operacao": "power_vs_energy",
+      "descricao": "Unidade de energia (kWh) declarada como potencia.",
+      "payload": {
+        "operation": "power_vs_energy",
+        "quantity_kind": "power",
+        "unit": "kWh"
+      },
+      "esperado": {
+        "envelope_status": "COM_ACHADOS",
+        "item_status": "discrepancy_detected",
+        "n_achados": 1,
+        "estados_achados": ["CONFIRMADO"],
+        "consistent": false
+      }
+    },
+    {
+      "id": "V04",
+      "grupo": "erro_plantado",
+      "motor": "motor_dimensional",
+      "operacao": "equation_homogeneity",
+      "descricao": "Equacao dimensionalmente nao homogenea: energia (J) = massa (kg) * velocidade (m/s).",
+      "payload": {
+        "operation": "equation_homogeneity",
+        "lhs": "energia",
+        "rhs": "massa * velocidade",
+        "variable_units": {
+          "energia": "J",
+          "massa": "kg",
+          "velocidade": "m/s"
+        }
+      },
+      "esperado": {
+        "envelope_status": "COM_ACHADOS",
+        "item_status": "discrepancy_detected",
+        "n_achados": 1,
+        "estados_achados": ["CONFIRMADO"],
+        "homogeneous": false
+      }
+    },
+    {
+      "id": "V05",
+      "grupo": "erro_plantado",
+      "motor": "motor_matematico",
+      "operacao": "formula",
+      "descricao": "Identidade algebrica falsa: (a + b)^2 vs a^2 + b^2.",
+      "payload": {
+        "operation": "formula",
+        "lhs": "(a + b)**2",
+        "rhs": "a**2 + b**2"
+      },
+      "esperado": {
+        "envelope_status": "COM_ACHADOS",
+        "item_status": "discrepancy_detected",
+        "n_achados": 1,
+        "estados_achados": ["CONFIRMADO"],
+        "symbolic_equivalence": "proven_different",
+        "symbolically_equal": false
+      }
+    },
+    {
+      "id": "V06",
+      "grupo": "erro_plantado",
+      "motor": "motor_estatistico",
+      "operacao": "t_test_independent",
+      "descricao": "Teste t de Welch com p reportado 0.04 vs p calculado ~0.001547.",
+      "payload": {
+        "operation": "t_test_independent",
+        "sample_a": [10, 12, 14, 16],
+        "sample_b": [20, 22, 24, 26],
+        "reported_p": 0.04
+      },
+      "esperado": {
+        "envelope_status": "COM_ACHADOS",
+        "item_status": "discrepancy_detected",
+        "n_achados": 1,
+        "estados_achados": ["CONFIRMADO"],
+        "p_value": 0.0015474212145409388
+      }
+    },
+    {
+      "id": "V07",
+      "grupo": "referencia",
+      "motor": "motor_estatistico",
+      "operacao": "confidence_interval",
+      "descricao": "Calculo de referencia de IC95% para [10, 11, 12, 10.5, 11.5]: o motor nao compara com valor reportado; a comparacao com o manuscrito e feita por quem le a saida.",
+      "payload": {
+        "operation": "confidence_interval",
+        "sample": [10, 11, 12, 10.5, 11.5],
+        "confidence": 0.95
+      },
+      "esperado": {
+        "envelope_status": "OK",
+        "item_status": "ok",
+        "n_achados": 0,
+        "estados_achados": [],
+        "lower": 10.018378419261222,
+        "upper": 11.981621580738778
+      }
+    },
+    {
+      "id": "V08",
+      "grupo": "referencia",
+      "motor": "motor_estatistico",
+      "operacao": "statistical_power",
+      "descricao": "Calculo de referencia de poder bicaudal para d=0.5 e n=32 por grupo (~0.5036, adequate_80pct falso): o motor nao compara com valor reportado; a comparacao com o manuscrito e feita por quem le a saida.",
+      "payload": {
+        "operation": "statistical_power",
+        "effect_size_d": 0.5,
+        "n_per_group": 32,
+        "alpha": 0.05
+      },
+      "esperado": {
+        "envelope_status": "OK",
+        "item_status": "ok",
+        "n_achados": 0,
+        "estados_achados": [],
+        "power": 0.5036381673680057,
+        "adequate_80pct": false
+      }
+    },
+    {
+      "id": "V09",
+      "grupo": "erro_plantado",
+      "motor": "motor_incerteza",
+      "operacao": "propagate_gum",
+      "descricao": "Propagacao GUM de z=x*y com u(z) reportada 0.7 vs calculada 0.5.",
+      "payload": {
+        "operation": "propagate_gum",
+        "expression": "x * y",
+        "variables": {
+          "x": {
+            "value": 2.0,
+            "u": 0.1
+          },
+          "y": {
+            "value": 3.0,
+            "u": 0.2
+          }
+        },
+        "reported_uncertainty": 0.7
+      },
+      "esperado": {
+        "envelope_status": "COM_ACHADOS",
+        "item_status": "discrepancy_detected",
+        "n_achados": 1,
+        "estados_achados": ["CONFIRMADO"],
+        "u_combined": 0.5
+      }
+    },
+    {
+      "id": "V10",
+      "grupo": "erro_plantado",
+      "motor": "motor_consistencia_cruzada",
+      "operacao": "check_quantity_consistency",
+      "descricao": "Potencia divergente entre Tabela 3 (78.4) e Secao 4 (87.4), sem unit.",
+      "payload": {
+        "quantities": [
+          {
+            "quantity_id": "potencia",
+            "observations": [
+              {
+                "source_type": "tabela",
+                "location": "Tabela 3",
+                "value": 78.4
+              },
+              {
+                "source_type": "texto",
+                "location": "Secao 4",
+                "value": 87.4
+              }
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "envelope_status": "COM_ACHADOS",
+        "item_status": "discrepancy_detected",
+        "n_achados": 1,
+        "estados_achados": ["CONFIRMADO"],
+        "anchor_source": "tabela",
+        "anchor_location": "Tabela 3",
+        "achado_localizacao": "Secao 4"
+      }
+    },
+    {
+      "id": "V11",
+      "grupo": "erro_plantado",
+      "motor": "motor_consistencia_cruzada",
+      "operacao": "check_quantity_consistency",
+      "descricao": "Duas observacoes com uma sem location deve gerar erro da grandeza e ERRO_VALIDACAO.",
+      "payload": {
+        "quantities": [
+          {
+            "quantity_id": "potencia_sem_loc",
+            "observations": [
+              {
+                "source_type": "tabela",
+                "location": "Tabela 3",
+                "value": 78.4
+              },
+              {
+                "source_type": "texto",
+                "value": 87.4
+              }
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "envelope_status": "ERRO_VALIDACAO",
+        "item_status": "error",
+        "n_achados": 0,
+        "estados_achados": []
+      }
+    },
+    {
+      "id": "V12",
+      "grupo": "erro_plantado",
+      "motor": "motor_consistencia_cruzada",
+      "operacao": "check_quantity_consistency",
+      "descricao": "Mesma location nas duas observacoes (codigo e texto em sim.py): node_id #1/#2 e qualificacao por fonte.",
+      "payload": {
+        "quantities": [
+          {
+            "quantity_id": "potencia_mesma_loc",
+            "observations": [
+              {
+                "source_type": "codigo",
+                "location": "sim.py",
+                "value": 10.0
+              },
+              {
+                "source_type": "texto",
+                "location": "sim.py",
+                "value": 12.0
+              }
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "envelope_status": "COM_ACHADOS",
+        "item_status": "discrepancy_detected",
+        "n_achados": 1,
+        "estados_achados": ["CONFIRMADO"],
+        "node_ids": [
+          "potencia_mesma_loc:sim.py#1",
+          "potencia_mesma_loc:sim.py#2"
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "grupo": "controle",
+      "motor": "motor_matematico",
+      "operacao": "plug_in",
+      "descricao": "Controle de V01 com valor reportado exato (1100).",
+      "payload": {
+        "operation": "plug_in",
+        "expression": "tensao * corrente",
+        "substitutions": {
+          "tensao": 220,
+          "corrente": 5
+        },
+        "reported_value": 1100
+      },
+      "esperado": {
+        "envelope_status": "OK",
+        "item_status": "ok",
+        "n_achados": 0,
+        "estados_achados": [],
+        "calculated_value": 1100.0
+      }
+    },
+    {
+      "id": "C02",
+      "grupo": "controle",
+      "motor": "motor_matematico",
+      "operacao": "formula",
+      "descricao": "Identidade algebrica verdadeira: (a + b)^2 vs a^2 + 2ab + b^2.",
+      "payload": {
+        "operation": "formula",
+        "lhs": "(a + b)**2",
+        "rhs": "a**2 + 2*a*b + b**2"
+      },
+      "esperado": {
+        "envelope_status": "OK",
+        "item_status": "ok",
+        "n_achados": 0,
+        "estados_achados": [],
+        "symbolic_equivalence": "proven_equal",
+        "symbolically_equal": true
+      }
+    },
+    {
+      "id": "C03",
+      "grupo": "controle",
+      "motor": "motor_estatistico",
+      "operacao": "t_test_independent",
+      "descricao": "Controle de V06 com reported_p=0.0015 (diferenca 0.000047 <= tolerancia absoluta 0.01).",
+      "payload": {
+        "operation": "t_test_independent",
+        "sample_a": [10, 12, 14, 16],
+        "sample_b": [20, 22, 24, 26],
+        "reported_p": 0.0015
+      },
+      "esperado": {
+        "envelope_status": "OK",
+        "item_status": "ok",
+        "n_achados": 0,
+        "estados_achados": [],
+        "p_value": 0.0015474212145409388
+      }
+    },
+    {
+      "id": "C04",
+      "grupo": "controle",
+      "motor": "motor_consistencia_cruzada",
+      "operacao": "check_quantity_consistency",
+      "descricao": "Controle de V10 com 78.4 em Tabela 3 e Secao 4.",
+      "payload": {
+        "quantities": [
+          {
+            "quantity_id": "potencia_ok",
+            "observations": [
+              {
+                "source_type": "tabela",
+                "location": "Tabela 3",
+                "value": 78.4
+              },
+              {
+                "source_type": "texto",
+                "location": "Secao 4",
+                "value": 78.4
+              }
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "envelope_status": "OK",
+        "item_status": "ok",
+        "n_achados": 0,
+        "estados_achados": [],
+        "consistent": true
+      }
+    },
+    {
+      "id": "C05",
+      "grupo": "controle",
+      "motor": "motor_incerteza",
+      "operacao": "propagate_gum",
+      "descricao": "Controle de V09 com u(z)=0.5 exata.",
+      "payload": {
+        "operation": "propagate_gum",
+        "expression": "x * y",
+        "variables": {
+          "x": {
+            "value": 2.0,
+            "u": 0.1
+          },
+          "y": {
+            "value": 3.0,
+            "u": 0.2
+          }
+        },
+        "reported_uncertainty": 0.5
+      },
+      "esperado": {
+        "envelope_status": "OK",
+        "item_status": "ok",
+        "n_achados": 0,
+        "estados_achados": [],
+        "u_combined": 0.5
+      }
+    },
+    {
+      "id": "C06",
+      "grupo": "controle",
+      "motor": "motor_matematico",
+      "operacao": "formula",
+      "descricao": "sqrt(x^2) vs x sem hipotese de dominio -> inconclusive, PARCIAL, sem achado de erro.",
+      "payload": {
+        "operation": "formula",
+        "lhs": "sqrt(x**2)",
+        "rhs": "x"
+      },
+      "esperado": {
+        "envelope_status": "PARCIAL",
+        "item_status": "not_symbolically_equal",
+        "n_achados": 0,
+        "estados_achados": [],
+        "symbolic_equivalence": "inconclusive",
+        "symbolically_equal": null
+      }
+    },
+    {
+      "id": "F01",
+      "grupo": "fronteira",
+      "motor": "motor_matematico",
+      "operacao": "plug_in",
+      "descricao": "Limite de sensibilidade: reported=1090 (erro ~0.917%) dentro da tolerancia padrao de 2%, nao alarma.",
+      "payload": {
+        "operation": "plug_in",
+        "expression": "tensao * corrente",
+        "substitutions": {
+          "tensao": 220,
+          "corrente": 5
+        },
+        "reported_value": 1090
+      },
+      "esperado": {
+        "envelope_status": "OK",
+        "item_status": "ok",
+        "n_achados": 0,
+        "estados_achados": [],
+        "calculated_value": 1100.0,
+        "matches_within_tolerance": true,
+        "rel_tolerance_pct": 2.0
+      }
+    },
+    {
+      "id": "F02",
+      "grupo": "fronteira",
+      "motor": "motor_consistencia_cruzada",
+      "operacao": "check_quantity_consistency",
+      "descricao": "Empate de autoridade (texto em p.1=10 e p.2=12): NAO_VERIFICADO simetrico e identico nas duas ordens.",
+      "payload": {
+        "quantities": [
+          {
+            "quantity_id": "grandeza_f02",
+            "observations": [
+              {
+                "source_type": "texto",
+                "location": "p.1",
+                "value": 10.0
+              },
+              {
+                "source_type": "texto",
+                "location": "p.2",
+                "value": 12.0
+              }
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "envelope_status": "COM_ACHADOS",
+        "item_status": "discrepancy_detected",
+        "n_achados": 1,
+        "estados_achados": ["NAO_VERIFICADO"],
+        "check_order_invariance": "full_envelope"
+      }
+    },
+    {
+      "id": "F03",
+      "grupo": "fronteira",
+      "motor": "motor_dados",
+      "operacao": "pvalue_distribution_screen",
+      "descricao": "Triagem de p-valores com 6 valores (< min_n=10): sample_too_small e PARCIAL.",
+      "payload": {
+        "operation": "pvalue_distribution_screen",
+        "p_values": [0.041, 0.043, 0.045, 0.047, 0.048, 0.049]
+      },
+      "esperado": {
+        "envelope_status": "PARCIAL",
+        "item_status": "sample_too_small",
+        "n_achados": 0,
+        "estados_achados": [],
+        "total_p_values": 6,
+        "investigation_recommended": false
+      }
+    },
+    {
+      "id": "F04",
+      "grupo": "fronteira",
+      "motor": "motor_estatistico",
+      "operacao": "t_test_independent",
+      "descricao": "Teste t com variancia zero e reported_p: undefined_zero_variance, achado NAO_VERIFICADO e PARCIAL.",
+      "payload": {
+        "operation": "t_test_independent",
+        "sample_a": [5.0, 5.0, 5.0],
+        "sample_b": [10.0, 10.0, 10.0],
+        "reported_p": 0.05
+      },
+      "esperado": {
+        "envelope_status": "PARCIAL",
+        "item_status": "undefined_zero_variance",
+        "n_achados": 1,
+        "estados_achados": ["NAO_VERIFICADO"]
+      }
+    },
+    {
+      "id": "F05",
+      "grupo": "fronteira",
+      "motor": "motor_consistencia_cruzada",
+      "operacao": "check_quantity_consistency",
+      "descricao": "Registra limitacao conhecida (nao comportamento desejado): com 3 observacoes e colisao nao-ancora, achados sao identicos nas duas ordens, mas o mapeamento #1/#2 em graph.nodes depende da ordem de entrada.",
+      "payload": {
+        "quantities": [
+          {
+            "quantity_id": "grandeza_f05",
+            "observations": [
+              {
+                "source_type": "codigo",
+                "location": "sim.py",
+                "value": 10.0
+              },
+              {
+                "source_type": "texto",
+                "location": "p.1",
+                "value": 10.0
+              },
+              {
+                "source_type": "texto",
+                "location": "p.1",
+                "value": 12.0
+              }
+            ]
+          }
+        ]
+      },
+      "esperado": {
+        "envelope_status": "COM_ACHADOS",
+        "item_status": "discrepancy_detected",
+        "n_achados": 1,
+        "estados_achados": ["CONFIRMADO"],
+        "check_order_invariance": "known_limitation_node_suffix_order_dependent"
+      }
+    },
+    {
+      "id": "F06",
+      "grupo": "fronteira",
+      "motor": "motor_estatistico",
+      "operacao": "t_test_independent",
+      "descricao": "Limite de sensibilidade de reported_p: amostras de V06 (p~0.001547) com reported_p=0.009 (|0.001547-0.009|=0.007453 <= 0.01) retorna ok sem achado.",
+      "payload": {
+        "operation": "t_test_independent",
+        "sample_a": [10, 12, 14, 16],
+        "sample_b": [20, 22, 24, 26],
+        "reported_p": 0.009
+      },
+      "esperado": {
+        "envelope_status": "OK",
+        "item_status": "ok",
+        "n_achados": 0,
+        "estados_achados": [],
+        "p_value": 0.0015474212145409388
+      }
+    },
+    {
+      "id": "F07",
+      "grupo": "fronteira",
+      "motor": "motor_estatistico",
+      "operacao": "t_test_independent",
+      "descricao": "Limite de sensibilidade cruzando alpha=0.05: Welch p~0.055769 (nao significativo) com reported_p=0.046 (significativo); |0.055769-0.046|=0.009769 <= 0.01 retorna ok sem achado.",
+      "payload": {
+        "operation": "t_test_independent",
+        "sample_a": [10, 11, 12, 13, 14],
+        "sample_b": [11, 15, 15, 17, 17],
+        "reported_p": 0.046
+      },
+      "esperado": {
+        "envelope_status": "OK",
+        "item_status": "ok",
+        "n_achados": 0,
+        "estados_achados": [],
+        "p_value": 0.05576918132576632,
+        "significant_at_alpha": false
+      }
+    }
+  ]
+}

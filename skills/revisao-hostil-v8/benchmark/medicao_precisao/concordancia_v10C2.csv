@@ -1,0 +1,8 @@
+operacao,n_valores,diferenca_maxima,limite,resultado,observacao
+t_test_independent,10,0.000e+00,1.0e-09,passou,|p_motor - p_ref|
+t_test_paired,10,0.000e+00,1.0e-09,passou,|p_motor - p_ref|
+plug_in,10,0.000e+00,1.0e-09,passou,erro relativo
+formula,10,1.066e-14,1.0e-09,passou,residuo absoluto
+propagate_gum,10,2.028e-16,1.0e-09,passou,erro relativo u_c (chave entrada 'u')
+check_quantity_consistency,10,0.000e+00,1.0e-09,passou,|rel_diff_motor - rel_diff_ref|
+sample_vs_reported,10,0.000e+00,1.0e-09,passou,"max(|mean|, |std|)"

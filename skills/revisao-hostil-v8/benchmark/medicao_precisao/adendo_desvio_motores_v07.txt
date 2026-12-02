@@ -1,0 +1,9 @@
+ADENDO DE DESVIO v0.7 (registrado antes de qualquer adjudicação; complementa os adendos v0.7 sem alterá-los)
+
+1. Nas saídas de saidas_openrouter/, o modelo declarou "saída simulada em JSON" e apresentou resultados de motores (computed_p, t_stat, status) sem que nenhum motor Python tivesse sido executado. O campo "prova" não é evidência.
+2. Logo, os CONFIRMADO dessas saídas são julgamento de LLM guiado pela skill (classe c), e não saída de motor determinístico (classe a).
+3. As 60 saídas da v0.7 não serão adjudicadas e não serão usadas para estimar falso positivo nem precisão. Ficam preservadas para auditoria, com SHA-256 registrado nos arquivos já existentes.
+4. A contagem de 408 ocorrências de "CONFIRMADO" é inválida como medida: inclui o cabeçalho "## 3. ACHADOS CONFIRMADOS" e frases negativas.
+5. O piloto v0.7 não é válido para medir o comportamento dos motores. Os desfechos de especificidade dele não devem ser reportados como medida de precisão.
+6. A medição seguinte (v0.8) executará os motores em Python sobre payloads extraídos pelo LLM. Só a saída dos motores gera CONFIRMADO. O SKILL.md terá nova versão, com regra 3 alterada e SHA-256 próprio.
+7. A conclusão deste adendo vale apenas para a execução v0.7.

@@ -1,0 +1,8 @@
+Data/Hora (sistema): 2026-12-02T11:02:39-03:00
+HEAD: 3f0b8d0
+Declaração: v0.9.2: correção de K4 (computed_p=0.0016) e novo congelamento antes de qualquer chamada à API. Ping, sanidade, corpus e piloto ainda não executados.
+SHA-256:
+  casos_sanidade_v092.json : 6542dba0989c4ea806691c3fe17e5359ff713a4a58c1fc7392e57cddb3f8e3b2
+  adendo_sanidade_v092.txt : d506cabbc83874321b2192a4c0c068dac1ba4b2c72004609d033668e791af81d
+  PROTOCOLO_v092.md : 85bfad9b6c5de09a8199a1b1d917628f9cbe608cc3b8d8bc794f61a99462928d
+  teste_sanidade_v092.py : 4417b936653e75ff15566262c5b52c788b5d267a5d4f4d194f6800ea5df101b8

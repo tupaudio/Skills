@@ -1,0 +1,7 @@
+data_hora_sistema: 2026-11-29T14:31:47-03:00
+motivo: reparo: referência a amostra_anterior_v05.csv e verificação Crossref na data do congelamento; congelamento r1 preservado
+HEAD: 3f0b8d0
+SHA256 manifesto_piloto_v05.csv: 10a6c861d7c96591b133da78d30846ba776f6a4a0fc831e5fa1aa566995544cd
+SHA256 excluidos_v05.csv: 9546263d8dca9c4292cc623137dd3be3c1415a672d5472c9665d77ae4008e430
+SHA256 PROTOCOLO.md: c935d95e98edd8befc6a5afbe16284b325b522fee523d1405719a7f9ffc3c8b9
+SHA256 amostra_anterior_v05.csv: 8012c3f6021d23f2084f8842bbd22d7c5158b1eeeb3ba96feeab9d5fe589e4a6

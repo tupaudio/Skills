@@ -1,0 +1,447 @@
+Você transcreve dados de um artigo científico. Não avalie o artigo, não diga se há erro, inconsistência ou problema, e não use palavras de conclusão. Para cada operação do schema abaixo, transcreva somente os parâmetros que o texto informa explicitamente. Responda somente com um array JSON. Cada item deve conter: operacao, motor, bloco_origem, trecho_literal (copiado do bloco, até 200 caracteres) e parametros conforme o schema. Não invente valores. Se o bloco não traz todos os campos obrigatórios de uma operação, não emita o item. Se nenhuma operação puder ser transcrita, responda [].
+
+SCHEMA:
+{
+  "schema_version": "v0.8",
+  "fonte_contratos": "scripts/engines/motor_*.py (HEAD 3f0b8d0, leitura estática)",
+  "campos_obrigatorios_por_item": {
+    "operacao": {"tipo": "string", "descricao": "Nome exato da operação conforme lista operacoes_incluidas"},
+    "motor": {"tipo": "string", "descricao": "Nome exato do motor conforme lista operacoes_incluidas"},
+    "bloco_origem": {"tipo": "string", "descricao": "Identificador do bloco no .txt segmentado (ex.: P12, TB40, EQ3)"},
+    "trecho_literal": {"tipo": "string", "max_chars": 200, "descricao": "Trecho copiado literalmente do bloco (até 200 caracteres)"},
+    "parametros": {"tipo": "object", "descricao": "Parâmetros da operação conforme contrato abaixo"}
+  },
+  "operacoes_incluidas": [
+    {
+      "motor": "motor_estatistico",
+      "operacao": "t_test_independent",
+      "campos_obrigatorios": {
+        "sample_a": {"tipo": "array[number]", "unidade": "mesma unidade entre grupos"},
+        "sample_b": {"tipo": "array[number]", "unidade": "mesma unidade entre grupos"}
+      },
+      "campos_opcionais": {
+        "equal_var": {"tipo": "boolean", "padrao": false},
+        "alpha": {"tipo": "number", "unidade": "adimensional", "padrao": 0.05},
+        "reported_p": {"tipo": "number", "unidade": "adimensional"}
+      }
+    },
+    {
+      "motor": "motor_estatistico",
+      "operacao": "t_test_paired",
+      "campos_obrigatorios": {
+        "sample_a": {"tipo": "array[number]", "unidade": "mesma unidade entre pares"},
+        "sample_b": {"tipo": "array[number]", "unidade": "mesma unidade entre pares"}
+      },
+      "campos_opcionais": {
+        "alpha": {"tipo": "number", "unidade": "adimensional", "padrao": 0.05},
+        "reported_p": {"tipo": "number", "unidade": "adimensional"}
+      }
+    },
+    {
+      "motor": "motor_estatistico",
+      "operacao": "mann_whitney",
+      "campos_obrigatorios": {
+        "sample_a": {"tipo": "array[number]", "unidade": "mesma unidade entre grupos"},
+        "sample_b": {"tipo": "array[number]", "unidade": "mesma unidade entre grupos"}
+      },
+      "campos_opcionais": {
+        "alpha": {"tipo": "number", "unidade": "adimensional", "padrao": 0.05}
+      }
+    },
+    {
+      "motor": "motor_estatistico",
+      "operacao": "anova_oneway",
+      "campos_obrigatorios": {
+        "groups": {"tipo": "array[array[number]]", "unidade": "mesma unidade entre grupos"}
+      },
+      "campos_opcionais": {
+        "alpha": {"tipo": "number", "unidade": "adimensional", "padrao": 0.05}
+      }
+    },
+    {
+      "motor": "motor_estatistico",
+      "operacao": "confidence_interval",
+      "campos_obrigatorios": {
+        "sample": {"tipo": "array[number]", "unidade": "unidade da variável"}
+      },
+      "campos_opcionais": {
+        "confidence": {"tipo": "number", "unidade": "adimensional (0-1)", "padrao": 0.95}
+      }
+    },
+    {
+      "motor": "motor_estatistico",
+      "operacao": "tost_equivalence",
+      "campos_obrigatorios": {
+        "sample_a": {"tipo": "array[number]", "unidade": "mesma unidade"},
+        "sample_b": {"tipo": "array[number]", "unidade": "mesma unidade"},
+        "low_bound": {"tipo": "number", "unidade": "mesma unidade"},
+        "high_bound": {"tipo": "number", "unidade": "mesma unidade"}
+      },
+      "campos_opcionais": {
+        "alpha": {"tipo": "number", "unidade": "adimensional", "padrao": 0.05}
+      }
+    },
+    {
+      "motor": "motor_estatistico",
+      "operacao": "multiple_comparisons",
+      "campos_obrigatorios": {
+        "p_values": {"tipo": "array[number]", "unidade": "adimensional (0-1)"}
+      },
+      "campos_opcionais": {
+        "method": {"tipo": "string", "padrao": "holm"},
+        "alpha": {"tipo": "number", "unidade": "adimensional", "padrao": 0.05}
+      }
+    },
+    {
+      "motor": "motor_estatistico",
+      "operacao": "bootstrap_ci",
+      "campos_obrigatorios": {
+        "sample": {"tipo": "array[number]", "unidade": "unidade da variável"}
+      },
+      "campos_opcionais": {
+        "n_resamples": {"tipo": "integer", "padrao": 2000},
+        "confidence": {"tipo": "number", "unidade": "adimensional (0-1)", "padrao": 0.95},
+        "seed": {"tipo": "integer", "padrao": 42}
+      }
+    },
+    {
+      "motor": "motor_estatistico",
+      "operacao": "permutation_test",
+      "campos_obrigatorios": {
+        "sample_a": {"tipo": "array[number]", "unidade": "mesma unidade"},
+        "sample_b": {"tipo": "array[number]", "unidade": "mesma unidade"}
+      },
+      "campos_opcionais": {
+        "n_permutations": {"tipo": "integer", "padrao": 2000},
+        "seed": {"tipo": "integer", "padrao": 42}
+      }
+    },
+    {
+      "motor": "motor_estatistico",
+      "operacao": "statistical_power",
+      "campos_obrigatorios": {
+        "effect_size_d": {"tipo": "number", "unidade": "adimensional (Cohen d)"},
+        "n_per_group": {"tipo": "integer", "unidade": "observações por grupo"}
+      },
+      "campos_opcionais": {
+        "alpha": {"tipo": "number", "unidade": "adimensional", "padrao": 0.05}
+      }
+    },
+    {
+      "motor": "motor_estatistico",
+      "operacao": "assumptions_check",
+      "campos_obrigatorios": {
+        "groups": {"tipo": "array[array[number]]", "unidade": "mesma unidade entre grupos"}
+      },
+      "campos_opcionais": {
+        "alpha": {"tipo": "number", "unidade": "adimensional", "padrao": 0.05}
+      }
+    },
+    {
+      "motor": "motor_estatistico",
+      "operacao": "autocorrelation",
+      "campos_obrigatorios": {
+        "series": {"tipo": "array[number]", "unidade": "unidade da série"}
+      },
+      "campos_opcionais": {
+        "max_lag": {"tipo": "integer", "padrao": 5}
+      }
+    },
+    {
+      "motor": "motor_dimensional",
+      "operacao": "convert_unit",
+      "campos_obrigatorios": {
+        "value": {"tipo": "number", "unidade": "conforme from_unit"},
+        "from_unit": {"tipo": "string", "unidade": "símbolo SI/derivado"},
+        "to_unit": {"tipo": "string", "unidade": "símbolo SI/derivado"}
+      },
+      "campos_opcionais": {}
+    },
+    {
+      "motor": "motor_dimensional",
+      "operacao": "expression_dimension",
+      "campos_obrigatorios": {
+        "expression": {"tipo": "string", "unidade": "expressão algébrica"}
+      },
+      "campos_opcionais": {
+        "variable_units": {"tipo": "object[string, string]", "unidade": "mapa variável -> unidade"}
+      }
+    },
+    {
+      "motor": "motor_dimensional",
+      "operacao": "equation_homogeneity",
+      "campos_obrigatorios": {
+        "lhs": {"tipo": "string", "unidade": "lado esquerdo da equação"},
+        "rhs": {"tipo": "string", "unidade": "lado direito da equação"}
+      },
+      "campos_opcionais": {
+        "variable_units": {"tipo": "object[string, string]", "unidade": "mapa variável -> unidade"}
+      }
+    },
+    {
+      "motor": "motor_dimensional",
+      "operacao": "power_vs_energy",
+      "campos_obrigatorios": {
+        "quantity_kind": {"tipo": "string", "unidade": "power ou energy"},
+        "unit": {"tipo": "string", "unidade": "unidade reportada (ex.: W, kW, J, kWh)"}
+      },
+      "campos_opcionais": {}
+    },
+    {
+      "motor": "motor_dados",
+      "operacao": "sample_vs_reported",
+      "campos_obrigatorios": {
+        "values": {"tipo": "array[number]", "unidade": "unidade dos dados"},
+        "reported": {"tipo": "object", "unidade": "estatísticas reportadas (ex.: mean, std, median, min, max, n)"}
+      },
+      "campos_opcionais": {
+        "rel_tolerance": {"tipo": "number", "unidade": "adimensional", "padrao": 0.02},
+        "abs_tolerance": {"tipo": "number", "unidade": "mesma unidade", "padrao": 0.0001}
+      }
+    },
+    {
+      "motor": "motor_dados",
+      "operacao": "detect_outliers",
+      "campos_obrigatorios": {
+        "values": {"tipo": "array[number]", "unidade": "unidade dos dados"}
+      },
+      "campos_opcionais": {
+        "iqr_factor": {"tipo": "number", "unidade": "adimensional", "padrao": 1.5},
+        "mad_threshold": {"tipo": "number", "unidade": "adimensional", "padrao": 3.5}
+      }
+    },
+    {
+      "motor": "motor_dados",
+      "operacao": "pvalue_distribution_screen",
+      "campos_obrigatorios": {
+        "p_values": {"tipo": "array[number]", "unidade": "adimensional (0-1)"}
+      },
+      "campos_opcionais": {
+        "min_n": {"tipo": "integer", "padrao": 10}
+      }
+    },
+    {
+      "motor": "motor_dados",
+      "operacao": "tabular_quality",
+      "campos_obrigatorios": {
+        "rows": {"tipo": "array[object]", "unidade": "linhas tabulares chave-valor"}
+      },
+      "campos_opcionais": {
+        "key_column": {"tipo": "string"},
+        "numeric_bounds": {"tipo": "object[string, array[number]]"}
+      }
+    },
+    {
+      "motor": "motor_consistencia_cruzada",
+      "operacao": "check_quantity_consistency",
+      "campos_obrigatorios": {
+        "quantity_id": {"tipo": "string", "unidade": "identificador da grandeza"},
+        "observations": {"tipo": "array[object]", "unidade": "itens com source_type, location e value (mesma unidade)"}
+      },
+      "campos_opcionais": {
+        "rel_tolerance": {"tipo": "number", "unidade": "adimensional", "padrao": 0.005},
+        "abs_tolerance": {"tipo": "number", "unidade": "mesma unidade", "padrao": 0.0001}
+      }
+    },
+    {
+      "motor": "motor_matematico",
+      "operacao": "plug_in",
+      "campos_obrigatorios": {
+        "expression": {"tipo": "string", "unidade": "expressão matemática"}
+      },
+      "campos_opcionais": {
+        "substitutions": {"tipo": "object[string, number]"},
+        "reported_value": {"tipo": "number"},
+        "rel_tolerance": {"tipo": "number", "unidade": "adimensional", "padrao": 0.02},
+        "abs_tolerance": {"tipo": "number", "unidade": "mesma unidade", "padrao": 1e-06}
+      }
+    },
+    {
+      "motor": "motor_matematico",
+      "operacao": "formula",
+      "campos_obrigatorios": {
+        "lhs": {"tipo": "string", "unidade": "lado esquerdo"},
+        "rhs": {"tipo": "string", "unidade": "lado direito"}
+      },
+      "campos_opcionais": {
+        "substitutions": {"tipo": "object[string, number]"},
+        "tolerance": {"tipo": "number", "unidade": "adimensional", "padrao": 1e-09}
+      }
+    },
+    {
+      "motor": "motor_matematico",
+      "operacao": "simplify",
+      "campos_obrigatorios": {
+        "expression": {"tipo": "string", "unidade": "expressão simbólica"}
+      },
+      "campos_opcionais": {
+        "variables": {"tipo": "array[string]"}
+      }
+    },
+    {
+      "motor": "motor_matematico",
+      "operacao": "differentiate",
+      "campos_obrigatorios": {
+        "expression": {"tipo": "string", "unidade": "expressão simbólica"},
+        "variable": {"tipo": "string", "unidade": "símbolo"}
+      },
+      "campos_opcionais": {
+        "order": {"tipo": "integer", "padrao": 1}
+      }
+    },
+    {
+      "motor": "motor_matematico",
+      "operacao": "integrate",
+      "campos_obrigatorios": {
+        "expression": {"tipo": "string", "unidade": "expressão simbólica"},
+        "variable": {"tipo": "string", "unidade": "símbolo"}
+      },
+      "campos_opcionais": {
+        "lower": {"tipo": "number"},
+        "upper": {"tipo": "number"}
+      }
+    },
+    {
+      "motor": "motor_matematico",
+      "operacao": "linear_system",
+      "campos_obrigatorios": {
+        "matrix": {"tipo": "array[array[number]]", "unidade": "matriz de coeficientes"},
+        "vector": {"tipo": "array[number]", "unidade": "vetor independente"}
+      },
+      "campos_opcionais": {}
+    },
+    {
+      "motor": "motor_matematico",
+      "operacao": "matrix",
+      "campos_obrigatorios": {
+        "matrix": {"tipo": "array[array[number]]", "unidade": "matriz numérica"}
+      },
+      "campos_opcionais": {
+        "tolerance": {"tipo": "number", "unidade": "adimensional", "padrao": 1e-10}
+      }
+    },
+    {
+      "motor": "motor_matematico",
+      "operacao": "ahp_matrix",
+      "campos_obrigatorios": {
+        "matrix": {"tipo": "array[array[number]]", "unidade": "matriz de comparação pareada"}
+      },
+      "campos_opcionais": {
+        "ri_table": {"tipo": "object[string, number]"},
+        "threshold": {"tipo": "number", "unidade": "adimensional", "padrao": 0.1},
+        "tolerance": {"tipo": "number", "unidade": "adimensional", "padrao": 0.0001}
+      }
+    },
+    {
+      "motor": "motor_incerteza",
+      "operacao": "propagate_gum",
+      "campos_obrigatorios": {
+        "expression": {"tipo": "string", "unidade": "modelo de medição"},
+        "variables": {"tipo": "object[string, object]", "unidade": "cada variável com value e uncertainty"}
+      },
+      "campos_opcionais": {
+        "correlation_matrix": {"tipo": "array[array[number]]"},
+        "coverage_factor_k": {"tipo": "number", "unidade": "adimensional", "padrao": 2.0},
+        "reported_uncertainty": {"tipo": "number"},
+        "rel_tolerance": {"tipo": "number", "unidade": "adimensional", "padrao": 0.05}
+      }
+    },
+    {
+      "motor": "motor_incerteza",
+      "operacao": "monte_carlo",
+      "campos_obrigatorios": {
+        "expression": {"tipo": "string", "unidade": "modelo de medição"},
+        "variables": {"tipo": "object[string, object]", "unidade": "cada variável com value e uncertainty"}
+      },
+      "campos_opcionais": {
+        "n_samples": {"tipo": "integer", "padrao": 10000},
+        "seed": {"tipo": "integer", "padrao": 42},
+        "confidence": {"tipo": "number", "unidade": "adimensional (0-1)", "padrao": 0.95}
+      }
+    },
+    {
+      "motor": "motor_qualitativo",
+      "operacao": "cohens_kappa",
+      "campos_obrigatorios": {
+        "coder_a": {"tipo": "array[string|integer]", "unidade": "categorias nominais"},
+        "coder_b": {"tipo": "array[string|integer]", "unidade": "categorias nominais"}
+      },
+      "campos_opcionais": {
+        "min_threshold": {"tipo": "number", "unidade": "adimensional", "padrao": 0.6}
+      }
+    },
+    {
+      "motor": "motor_qualitativo",
+      "operacao": "krippendorff_alpha_nominal",
+      "campos_obrigatorios": {
+        "reliability_matrix": {"tipo": "array[array[string|integer|null]]", "unidade": "matriz avaliadores x unidades"}
+      },
+      "campos_opcionais": {
+        "min_threshold": {"tipo": "number", "unidade": "adimensional", "padrao": 0.667}
+      }
+    },
+    {
+      "motor": "motor_temporal",
+      "operacao": "check_chronology",
+      "campos_obrigatorios": {
+        "events": {"tipo": "object[string, string]", "unidade": "datas ISO-8601"},
+        "precedence_rules": {"tipo": "array[array[string]]", "unidade": "pares [antes, depois]"}
+      },
+      "campos_opcionais": {
+        "validity_windows": {"tipo": "array[object]"},
+        "reference_date": {"tipo": "string", "unidade": "data ISO-8601"},
+        "naive_policy": {"tipo": "string", "padrao": "strict"}
+      }
+    },
+    {
+      "motor": "motor_risco",
+      "operacao": "evaluate_risk_matrix",
+      "campos_obrigatorios": {
+        "hazard": {"tipo": "string", "unidade": "descrição do perigo"},
+        "severity": {"tipo": "integer", "unidade": "escala ordinal"},
+        "probability": {"tipo": "integer", "unidade": "escala ordinal"}
+      },
+      "campos_opcionais": {
+        "controls": {"tipo": "array[string]"}
+      }
+    },
+    {
+      "motor": "motor_risco",
+      "operacao": "evaluate_exposure_index",
+      "campos_obrigatorios": {
+        "agents": {"tipo": "array[object]", "unidade": "agentes com concentração medida e limite de exposição"}
+      },
+      "campos_opcionais": {}
+    }
+  ],
+  "operacoes_excluidas": [
+    {"motor": "motor_estetico", "operacao": "analyze_composition", "motivo": "depende_de_arquivo_imagem"},
+    {"motor": "motor_figuras", "operacao": "inspect_figure", "motivo": "depende_de_arquivo_imagem"},
+    {"motor": "motor_figuras", "operacao": "build_visual_inventory", "motivo": "depende_de_arquivo_imagem"},
+    {"motor": "motor_imagem_forense", "operacao": "inspect_image_forensics", "motivo": "depende_de_arquivo_imagem"},
+    {"motor": "motor_imagem_forense", "operacao": "check_image_duplicates", "motivo": "depende_de_arquivo_imagem"},
+    {"motor": "motor_metadados", "operacao": "audit_package_metadata", "motivo": "depende_de_metadados_de_arquivo_pacote"},
+    {"motor": "motor_normas", "operacao": "verify_norm_citation", "motivo": "depende_de_fonte_externa_oficial_nao_verificada"},
+    {"motor": "motor_reprodutibilidade", "operacao": "audit_reproducibility", "motivo": "depende_de_codigo_fonte_ou_ambiente_externo"},
+    {"motor": "motor_etica", "operacao": "screen_ethics_declarations", "motivo": "triagem_textual_nao_numerica"},
+    {"motor": "motor_etica", "operacao": "check_text_similarity", "motivo": "depende_de_fonte_textual_externa"},
+    {"motor": "motor_linguagem", "operacao": "analyze_language", "motivo": "analise_lexical_nao_numerica"},
+    {"motor": "motor_argumentacao", "operacao": "audit_argument_map", "motivo": "analise_qualitativa_nao_numerica"},
+    {"motor": "motor_evidencia", "operacao": "evaluate_evidence_framework", "motivo": "framework_qualitativo_nao_numerico"},
+    {"motor": "motor_nomenclatura", "operacao": "audit_nomenclature", "motivo": "auditoria_global_de_simbolos_nao_payload_numerico"},
+    {"motor": "motor_dados", "operacao": "ml_leakage_audit", "motivo": "depende_de_ids_e_particoes_de_dataset_ou_codigo"},
+    {"motor": "motor_matematico", "operacao": "ode_ivp", "motivo": "requer_especificacao_completa_de_sistema_dinamico"},
+    {"motor": "motor_matematico", "operacao": "ode_bvp", "motivo": "requer_especificacao_completa_de_contorno_e_malha"},
+    {"motor": "motor_matematico", "operacao": "ode_symbolic", "motivo": "requer_edo_simbolica_explicita_de_primeira_ordem"},
+    {"motor": "motor_matematico", "operacao": "mpc_feasibility", "motivo": "requer_restricoes_e_estado_de_controle_mpc"},
+    {"motor": "motor_matematico", "operacao": "energy_profile", "motivo": "requer_series_temporais_completas_de_potencia"},
+    {"motor": "motor_geometrico", "operacao": "polygon_2d", "motivo": "depende_de_coordenadas_cad_geometria"},
+    {"motor": "motor_geometrico", "operacao": "solid_3d", "motivo": "depende_de_geometria_3d_cad"},
+    {"motor": "motor_geometrico", "operacao": "validate_rotation_matrix", "motivo": "depende_de_matriz_de_rotacao_3d"},
+    {"motor": "motor_geometrico", "operacao": "aabb_collision_3d", "motivo": "depende_de_caixas_delimitadoras_3d"},
+    {"motor": "motor_geometrico", "operacao": "tolerance_stackup", "motivo": "depende_de_cadeia_de_tolerancias_mecanicas"},
+    {"motor": "motor_geometrico", "operacao": "view_factor_coaxial_disks", "motivo": "depende_de_geometria_termica_especifica"},
+    {"motor": "motor_geometrico", "operacao": "mesh_quality", "motivo": "depende_de_malha_triangular_arquivo"},
+    {"motor": "motor_geometrico", "operacao": "shell_mass_consistency", "motivo": "depende_de_geometria_estrutural_cad"}
+  ]
+}

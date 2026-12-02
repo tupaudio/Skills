@@ -7,3 +7,12 @@ venv*/
 benchmark/results/
 benchmark/docs/
 benchmark/lock.json
+benchmark/medicao_precisao/textos*/
+benchmark/medicao_precisao/controles_v05/
+benchmark/medicao_precisao/diagnostico_b5/
+benchmark/medicao_precisao/extracoes_v08/
+benchmark/medicao_precisao/saidas_*/
+benchmark/medicao_precisao/sanidade_*/
+benchmark/medicao_precisao/raw/
+benchmark/medicao_precisao/openrouter_models_v09.json
+benchmark/medicao_precisao/auditoria_b5.json
