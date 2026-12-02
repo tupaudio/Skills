@@ -1,0 +1,12 @@
+Data/Hora (sistema): 2026-11-29T23:00:00-03:00
+HEAD: 3f0b8d0
+Motivo: v0.8: novo pipeline (extração, motores em Python, adjudicação). v0.7 descartada conforme adendo_desvio_motores_v07.txt. PROTOCOLO.md v0.7 preservado.
+SHA-256:
+  payload_schema_v08.json : cd0fb78ed0644e898105d7f7a03ee6bdf4e79dab67cbe84287c6cceb4d11c1c4
+  prompt_extracao_v08.txt : edc8b8027893111ce8ddb9fc3422468888b4027027ada361e8707ee7ad5e037f
+  PROTOCOLO_v08.md : c33c21f9ca45b7c44d3488cb8a13e2f9df84e36027dad45bbd2348e5973fcc93
+  SKILL.md : 5213880126d4608e3b06e68f0f465a06c5e906ca32d9bc47eab09d283d052287
+  registro_skill_v08.txt : 6ef0a50e1c412621e4144c8df7a7d11ffe84d5ca69f785c49933f64cc5b5dc6e
+  manifesto_piloto_v05.csv : 10a6c861d7c96591b133da78d30846ba776f6a4a0fc831e5fa1aa566995544cd
+  excluidos_v05.csv : 9546263d8dca9c4292cc623137dd3be3c1415a672d5472c9665d77ae4008e430
+  adendo_desvio_motores_v07.txt : 2f23f71cc0c2c2b1ba5a8bce108335fece38bdf0587295fa7e47a12d0e4e3f44

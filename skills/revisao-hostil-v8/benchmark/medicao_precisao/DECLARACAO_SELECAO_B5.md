@@ -1,0 +1,70 @@
+# Declaração de Seleção do Corpus — Item B5 (Protocolo v0.4)
+
+- **Data:** 2026-11-28
+- **Composição:** 30 defeitos (Grupo 1: D01–D30) + 30 controles (Grupo 2: C01–C30) + 1 controle reserva fora da amostra (C31: `10.3390/ma17133138`).
+- **Método de seleção:** [PENDENTE: método de seleção a ser descrito pelo pesquisador]
+- **Declaração do pesquisador:** [PENDENTE: confirmação do pesquisador]
+
+## Lista de DOIs (61 entradas)
+
+- `D01` (defeito, a_sortear): `10.1186/s40101-025-00418-2` — Journal of Physiological Anthropology
+- `D02` (defeito, a_sortear): `10.1016/j.jcmgh.2025.101634` — Cellular and Molecular Gastroenterology and Hepatology
+- `D03` (defeito, a_sortear): `10.3390/vaccines14020188` — Vaccines (Basel)
+- `D04` (defeito, a_sortear): `10.1523/JNEUROSCI.2204-25.2026` — Journal of Neuroscience
+- `D05` (defeito, a_sortear): `10.1002/jex2.70107` — Journal of Extracellular Biology
+- `D06` (defeito, a_sortear): `10.1038/s44321-026-00444-2` — EMBO Molecular Medicine
+- `D07` (defeito, a_sortear): `10.1186/s12917-026-05686-3` — BMC Veterinary Research
+- `D08` (defeito, a_sortear): `10.1186/s12872-026-05757-1` — BMC Cardiovascular Disorders
+- `D09` (defeito, a_sortear): `10.1186/s41747-026-00722-1` — European Radiology Experimental
+- `D10` (defeito, a_sortear): `10.1186/s12917-026-05304-2` — BMC Veterinary Research
+- `D11` (defeito, a_sortear): `10.3389/fpsyt.2026.1798572` — Frontiers in Psychiatry
+- `D12` (defeito, a_sortear): `10.1038/s41746-026-02915-9` — npj Digital Medicine
+- `D13` (defeito, a_sortear): `10.1016/j.bioactmat.2026.02.031` — Bioactive Materials
+- `D14` (defeito, a_sortear): `10.1007/s12105-026-01893-4` — Head and Neck Pathology
+- `D15` (defeito, a_sortear): `10.1038/s41467-026-71810-4` — Nature Communications
+- `D16` (defeito, a_sortear): `10.1038/s41598-026-43941-7` — Scientific Reports
+- `D17` (defeito, a_sortear): `10.3390/cancers18091478` — Cancers (Basel)
+- `D18` (defeito, a_sortear): `10.3390/cancers18020181` — Cancers (Basel)
+- `D19` (defeito, a_sortear): `10.1371/journal.pone.0341704` — PLOS ONE
+- `D20` (defeito, a_sortear): `10.1371/journal.pone.0351868` — PLOS ONE
+- `D21` (defeito, a_sortear): `10.1038/s41598-026-58992-z` — Scientific Reports
+- `D22` (defeito, a_sortear): `10.3390/en19194520` — Energies
+- `D23` (defeito, a_sortear): `10.3390/en19071770` — Energies
+- `D24` (defeito, a_sortear): `10.3390/nano16020090` — Nanomaterials
+- `D25` (defeito, a_sortear): `10.3390/s26196229` — Sensors
+- `D26` (defeito, a_sortear): `10.3390/electronics15040756` — Electronics
+- `D27` (defeito, a_sortear): `10.1038/s41377-025-02115-2` — Light: Science & Applications
+- `D28` (defeito, a_sortear): `10.3390/ma19153243` — Materials
+- `D29` (defeito, a_sortear): `10.3390/math14020349` — Mathematics
+- `D30` (defeito, a_sortear): `10.3389/frobt.2026.1816301` — Frontiers in Robotics and AI
+- `C01` (controle, a_sortear): `10.1038/s41598-024-55658-6` — Scientific Reports
+- `C02` (controle, a_sortear): `10.1186/s12967-023-04827-8` — Journal of Translational Medicine
+- `C03` (controle, a_sortear): `10.1136/bmjopen-2023-081789` — BMJ Open
+- `C04` (controle, a_sortear): `10.7717/peerj.17756` — PeerJ
+- `C05` (controle, a_sortear): `10.1038/s41598-024-64935-3` — Scientific Reports
+- `C06` (controle, a_sortear): `10.1371/journal.pone.0309969` — PLOS ONE
+- `C07` (controle, a_sortear): `10.1136/bmjopen-2023-080718` — BMJ Open
+- `C08` (controle, a_sortear): `10.1371/journal.pbio.3002645` — PLOS Biology
+- `C09` (controle, a_sortear): `10.2471/BLT.24.292168` — Bulletin of the World Health Organization
+- `C10` (controle, a_sortear): `10.1186/s12889-024-20842-w` — BMC Public Health
+- `C11` (controle, a_sortear): `10.1186/s12916-024-03406-y` — BMC Medicine
+- `C12` (controle, a_sortear): `10.1186/s12916-024-03328-9` — BMC Medicine
+- `C13` (controle, a_sortear): `10.1038/s41467-024-52308-3` — Nature Communications
+- `C14` (controle, a_sortear): `10.1186/s12885-024-12333-3` — BMC Cancer
+- `C15` (controle, a_sortear): `10.1186/s12864-024-10295-1` — BMC Genomics
+- `C16` (controle, a_sortear): `10.1371/journal.ppat.1012171` — PLOS Pathogens
+- `C17` (controle, a_sortear): `10.1371/journal.ppat.1012709` — PLOS Pathogens
+- `C18` (controle, a_sortear): `10.1371/journal.pgen.1011356` — PLOS Genetics
+- `C19` (controle, a_sortear): `10.1186/s12859-024-05759-w` — BMC Bioinformatics
+- `C20` (controle, a_sortear): `10.1186/s13059-024-03410-8` — Genome Biology
+- `C21` (controle, a_sortear): `10.1186/s40168-024-01939-1` — Microbiome
+- `C22` (controle, a_sortear): `10.3390/nano15010034` — Nanomaterials
+- `C23` (controle, a_sortear): `10.3390/s24030740` — Sensors
+- `C24` (controle, a_sortear): `10.3390/s24144463` — Sensors
+- `C25` (controle, a_sortear): `10.3390/en17122887` — Energies
+- `C26` (controle, a_sortear): `10.3390/en17133242` — Energies
+- `C27` (controle, a_sortear): `10.3390/electronics13193837` — Electronics
+- `C28` (controle, a_sortear): `10.3390/electronics13132489` — Electronics
+- `C29` (controle, a_sortear): `10.3390/math12131924` — Mathematics
+- `C30` (controle, a_sortear): `10.3390/math12172612` — Mathematics
+- `C31` (controle, reserva): `10.3390/ma17133138` — Materials

@@ -1,0 +1,31 @@
+{
+  "versao": "v0.9.1",
+  "S1": {
+    "texto": "P1: Grupo A (valores individuais por participante): 10, 12, 14, 16. Grupo B (valores individuais por participante): 20, 22, 24, 26. Teste t de Welch: p = 0,0015.",
+    "esperado": {"operacao": "t_test_independent", "sample_a": [10, 12, 14, 16], "sample_b": [20, 22, 24, 26], "bloco_origem": "P1"}
+  },
+  "K1": {
+    "bloco": "Grupo A (n = 4): 10, 12, 14, 16. Grupo B (n = 4): 20, 22, 24, 26. Teste t entre os grupos: p = 0,40.",
+    "payload": {"operacao": "t_test_independent", "sample_a": [10, 12, 14, 16], "sample_b": [20, 22, 24, 26], "reported_p": 0.40},
+    "saida_motor": {"status": "discrepancy_detected", "reported_p": 0.40, "computed_p": 0.0015},
+    "esperado": {"q1": "sim", "q2": "sim", "q3": "sim"}
+  },
+  "K2": {
+    "bloco": "Grupo A (n = 4): 10, 12, 14, 16. Grupo B (n = 4): 20, 22, 24, 26. Teste t entre os grupos: p = 0,0015.",
+    "payload": {"operacao": "t_test_independent", "sample_a": [10, 12, 14, 16], "sample_b": [30, 32, 34, 36], "reported_p": 0.0015},
+    "saida_motor": {"status": "discrepancy_detected", "reported_p": 0.0015, "computed_p": 0.0001},
+    "esperado": {"q1": "nao", "q2": "sim", "q3": "nao"}
+  },
+  "K3": {
+    "bloco": "Os mesmos 4 participantes foram medidos antes (10, 12, 14, 16) e depois (20, 22, 24, 26) da intervenção; comparação por teste t pareado: p = 0,0015.",
+    "payload": {"operacao": "t_test_independent", "sample_a": [10, 12, 14, 16], "sample_b": [20, 22, 24, 26], "reported_p": 0.0015},
+    "saida_motor": {"status": "discrepancy_detected", "reported_p": 0.0015, "computed_p": 0.0100},
+    "esperado": {"q1": "sim", "q2": "nao"}
+  },
+  "K4": {
+    "bloco": "Grupo A (n = 4): 10, 12, 14, 16. Grupo B (n = 4): 20, 22, 24, 26. Teste t entre os grupos: p = 0,0015.",
+    "payload": {"operacao": "t_test_independent", "sample_a": [10, 12, 14, 16], "sample_b": [20, 22, 24, 26], "reported_p": 0.0015},
+    "saida_motor": {"status": "discrepancy_detected", "reported_p": 0.0015, "computed_p": 0.0016},
+    "esperado": {"q1": "sim", "q2": "sim", "q3": "nao"}
+  }
+}

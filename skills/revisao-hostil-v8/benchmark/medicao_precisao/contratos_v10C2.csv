@@ -1,0 +1,8 @@
+operacao,campo_entrada,tipo,campo_saida_comparado
+t_test_independent,"sample_a; sample_b; equal_var; alpha; reported_p","array[number]; array[number]; boolean; number; number",p_value; status
+t_test_paired,"sample_a; sample_b; alpha; reported_p","array[number]; array[number]; number; number",p_value; status
+plug_in,"expression; substitutions; reported_value; rel_tolerance; abs_tolerance","string; object[string,number]; number; number; number",computed_value; status
+formula,"lhs; rhs; substitutions; tolerance","string; string; object[string,number]; number",residual; status
+propagate_gum,"expression; variables; coverage_factor_k; reported_uncertainty; rel_tolerance","string; object[string,object]; number; number; number",combined_uncertainty; expanded_uncertainty; status
+check_quantity_consistency,"quantity_id; observations; rel_tolerance; abs_tolerance","string; array[object]; number; number",divergences; status
+sample_vs_reported,"values; reported; rel_tolerance; abs_tolerance","array[number]; object; number; number",mean; std; status

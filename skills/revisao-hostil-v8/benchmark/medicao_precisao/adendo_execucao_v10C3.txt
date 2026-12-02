@@ -1,0 +1,1 @@
+v0.10-C3: execução única do lote_v10C3.csv (175 casos). Nenhuma alteração de script, tolerância ou referência durante a execução. Resultados brutos em resultado_lote_v10C3.csv. A leitura do resultado (taxas de falso positivo e sensibilidade) é feita pelo pesquisador conforme PROTOCOLO_v10C2.md; não é reportada como precisão do sistema.

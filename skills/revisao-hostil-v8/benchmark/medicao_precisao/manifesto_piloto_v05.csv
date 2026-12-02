@@ -1,0 +1,22 @@
+id,doi,periodico,data,fonte_texto,sha256_txt,alerta_correcao,conjunto
+CTL01,10.1007/s00384-024-04738-0,International Journal of Colorectal Disease,2024-10-21,NCBI,a93cdafcfcc062a7255054cce1104e3f8231ae5add7ae94a45e783d74779a255,não,piloto_controle
+CTL02,10.1007/s00384-024-04694-9,International Journal of Colorectal Disease,2024-07-24,NCBI,b2d62467ca9888f8a2f7f9bf28129d8927d149a17fdff8760b6958434897080f,não,piloto_controle
+CTL08,10.17135/jdhs.2024.24.2.97,Journal of Dental Hygiene Science,2024-06-30,NCBI,1396075f531bef5f24e275e2410469e0d9cb302cbcbc7b10eb53088fcbb6de59,não,piloto_controle
+CTL09,10.1016/j.jemermed.2024.08.005,The Journal of emergency medicine,2024-08-13,NCBI,f53bd27bee1759ea31dcd6fa49458f3fcf96616c5d8c7486c5acd4749b9f58df,não,piloto_controle
+CTL10,10.1111/codi.16861,Colorectal Disease,2024-01-18,NCBI,043d6131ace7d7432c4984a6514623ed8591f946c3fe7687daff2e04c4ad3f22,não,piloto_controle
+CTL11,10.1111/codi.16860,Colorectal Disease,2024-01-15,NCBI,bb8f67c39695bdceb6958e737f564bb29e6abbaa33847564e7903e2f174df4d5,não,piloto_controle
+CTL12,10.1111/jocd.16414,Journal of Cosmetic Dermatology,2024-06-24,NCBI,6a646dbb2ce115c296244e692f20108b9dc0ae4ef1ffd60101101dac435203ba,não,piloto_controle
+CTL15,10.3390/app142311026,"Applied sciences (Basel, Switzerland)",2024-11-27,NCBI,a5972558f3379efd9ab71bfcf96c292e6e6334c9610d99c9098ef2f49bcb8eb9,não,piloto_controle
+CTL16,10.1002/tpg2.20228,The Plant Genome,2022-07-29,NCBI,3aeaaaf85bc2364c7b64a4e731e6b14565731d889a25584fab8ed75b932f31c6,não,piloto_controle
+CTL17,10.1186/s42358-024-00389-5,Advances in Rheumatology,2024-06-13,NCBI,36278be6f10f1cc2bb0854eb9e30367811b9b99124ae9aa48b96600960833166,não,piloto_controle
+CTL18,10.1016/j.clnesp.2023.04.020,Clinical nutrition ESPEN,2023-05-03,NCBI,9a680687bc89efd2209eb28b72a0f3366558d2641210abd7d02b34856381b7ea,não,piloto_controle
+CTL19,10.1097/CORR.0000000000003144,Clinical Orthopaedics and Related Research,2024-07-12,NCBI,2a78ce8a3e4755989eeee9b2a7adcc06396a8e81f5eaf777cfd76bf356e6c073,não,piloto_controle
+CTL20,10.1089/jmxr.2024.0021,Journal of Medical Extended Reality,2024-07-09,NCBI,809f718035572cdd94ae55dc048363ee5e45011510cd119299acfb7bf5938963,não,piloto_controle
+CTL21,10.1111/1460-6984.12888,International Journal of Language & Communication Disorders,2023-05-04,NCBI,409c3b538bd2861cb93ee1b46591eff07ee316d1d638b658c3053f267ed631d7,não,piloto_controle
+CTL22,10.1007/s10578-024-01751-w,Child Psychiatry and Human Development,2024-08-27,NCBI,44fe8f7ae4c8f0c96521edea263ea9d3d9d92b20aa9e03a32647d294273d5258,não,piloto_controle
+CTL23,10.1111/jocn.17375,Journal of Clinical Nursing,2024-07-17,NCBI,1a886d25d0054a3f8395efdda70d81b9af3ffa72144472074ad88c351a131afd,não,piloto_controle
+CTL24,10.1016/j.ssmqr.2022.100097,SSM. Qualitative research in health,2022-05-24,NCBI,4d3086ec71f00f58eb62f07f0074f1fae0b0c68ca425e007708182b66295f0ef,não,piloto_controle
+CTL25,10.1177/00302228231221839,Omega,2023-12-14,NCBI,35cc25b06f18837f9dd6d63a93fddfb084612cc5298ecc717be2ed76fbb03516,não,piloto_controle
+CTL26,10.17079/jkgn.2023.00213,Journal of Korean Gerontological Nursing,2024-02-28,NCBI,fcbe3588f78ea291e063684c6caee3c1715ad7c6740a098512067a91bc80b9da,não,piloto_controle
+CTL27,10.1177/00302228231210146,Omega,2023-11-01,NCBI,38a388b3845b40b77658033fd2585cdb00ebbb1625aa34402cb215aa19b659c0,não,piloto_controle
+C31,10.3390/ma17133138,Materials,2024-06-27,não extraído,não extraído,não verificado,reserva

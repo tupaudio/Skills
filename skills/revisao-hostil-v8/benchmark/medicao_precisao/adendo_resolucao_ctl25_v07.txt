@@ -1,0 +1,6 @@
+RESOLUÇÃO DE CTL25_exec3 (registrada antes da adjudicação; complementa adendo_execucao_v07.txt e adendo_correcao_v07.txt, que não são alterados)
+1. A saída truncada original (finish_reason=length) foi preservada como CTL25_exec3_truncado.txt, fora da análise. SHA-256 4140def1...728af1.
+2. A reexecução foi feita pelo pesquisador com o script reexecutar_ctl25_exec3.py, e não pelo executar_piloto_api.py previsto no adendo. Mesmo modelo (openai/gpt-oss-120b), mesmo prompt_skill_v07.txt e mesmo controle. Desvio declarado.
+3. Metadados da reexecução estão em log_reexecucao_CTL25_exec3.txt (timestamp, provider, finish_reason=stop, tokens, SHA-256 da saída). Registrados em indice_execucoes_api_complemento_v07.csv.
+4. Resultado: CTL25_exec3 válido, com finish_reason=stop. A linha de length do índice original é mantida, com status truncado_descartado.
+5. Consistência: a verificação deste passo foi feita pelo Antigravity sobre metadados e hashes, sem leitura do conteúdo das saídas.

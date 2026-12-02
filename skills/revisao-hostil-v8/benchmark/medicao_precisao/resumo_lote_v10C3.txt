@@ -1,0 +1,20 @@
+Resumo execucao lote_v10C3.csv (scipy 1.18.1, numpy 2.5.4)
+Total de casos: 175 | Erros de execucao: 0
+SHA-256 executar_lote_v10C3.py: 69885224c39eb992fc99118c5485076e7c0407c15070334241341e08aa0c3bc5
+SHA-256 resultado_lote_v10C3.csv: 52d6528249868a1d95e6a6a0fbc453fb7977439651a5fb6f1f2292e1b51d48b4
+
+operacao | tipo | total | sim | nao | erro
+t_test_independent | negativo | 20 | 0 | 20 | 0
+t_test_independent | positivo | 5 | 5 | 0 | 0
+t_test_paired | negativo | 20 | 0 | 20 | 0
+t_test_paired | positivo | 5 | 5 | 0 | 0
+plug_in | negativo | 20 | 0 | 20 | 0
+plug_in | positivo | 5 | 5 | 0 | 0
+formula | negativo | 20 | 20 | 0 | 0
+formula | positivo | 5 | 5 | 0 | 0
+propagate_gum | negativo | 20 | 0 | 20 | 0
+propagate_gum | positivo | 5 | 5 | 0 | 0
+check_quantity_consistency | negativo | 20 | 0 | 20 | 0
+check_quantity_consistency | positivo | 5 | 5 | 0 | 0
+sample_vs_reported | negativo | 20 | 0 | 20 | 0
+sample_vs_reported | positivo | 5 | 5 | 0 | 0

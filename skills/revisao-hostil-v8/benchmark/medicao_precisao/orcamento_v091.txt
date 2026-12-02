@@ -1,0 +1,3 @@
+Data/Hora (sistema): 2026-12-02T10:25:34-03:00
+baseline_usage_usd: 0.119916466
+teto_gasto_novo_usd: 10.00

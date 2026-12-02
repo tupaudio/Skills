@@ -1,0 +1,8 @@
+operacao,n_casos,concordam_decisao,erros,diferenca_maxima_numerica,resultado
+t_test_independent,10,10,0,0.000e+00,passou
+t_test_paired,10,10,0,0.000e+00,passou
+plug_in,10,10,0,0.000e+00,passou
+formula,10,10,0,nao_aplicavel_simbolico,passou
+propagate_gum,10,10,0,2.028e-16,passou
+check_quantity_consistency,10,10,0,0.000e+00,passou
+sample_vs_reported,10,10,0,0.000e+00,passou

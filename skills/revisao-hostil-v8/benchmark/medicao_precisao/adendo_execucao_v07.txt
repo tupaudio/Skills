@@ -1,0 +1,9 @@
+ADENDO OPERACIONAL v0.7 (registrado antes da adjudicação)
+
+1. Modo de execução: API do OpenRouter (https://openrouter.ai/api/v1), modelo openai/gpt-oss-120b, por script local (executar_piloto_api.py), fora do Antigravity. O B14 previa execução manual na UI. Este desvio é declarado aqui. O provider que atendeu cada requisição fica registrado no índice.
+2. Montagem: uma requisição independente por execução, sem histórico. Mensagem 1 (role user): prompt_skill_v07.txt (SHA-256 e068ef8d144495303ba027c9832ae30e2e182d6c03b4e181ddaea4f947e53c51). Mensagem 2 (role user): controles_v05/<id>.txt, sem instrução adicional. Sem temperature nem max_tokens customizados. Valores efetivos conforme o índice.
+3. Tentativas descartadas, fora da análise e mantidas para auditoria: execuções com gpt-5 pela API da OpenAI (interrompidas por falta de créditos após CTL01 e parte de CTL02; pasta saidas_api/) e com o plano gratuito do Groq (limite de 8.000 TPM em CTL21; pasta saidas_groq/).
+4. Falhas de rede (WinError 10054) em CTL17_exec2, CTL25_exec1 e CTL27_exec1: registradas no índice como falha_rede, sem saída. Cada uma foi reexecutada uma vez e gravada.
+5. Truncamento: CTL25_exec3 retornou finish_reason=length. A saída foi renomeada para CTL25_exec3_truncado.txt e fica fora da análise. A execução foi refeita uma vez com o mesmo procedimento, e a nova saída está em CTL25_exec3.txt. Regra adotada: truncamento gera uma reexecução única; se a reexecução também truncar, registra-se falha_execucao. A regra foi decidida depois de observar o truncamento, aplicada a um único caso e declarada aqui.
+6. Agregação do B14 inalterada: 3 execuções válidas por documento.
+7. Adjudicação não iniciada. Nenhum avaliador teve acesso ao conteúdo das saídas nesta etapa.

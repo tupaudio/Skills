@@ -1,0 +1,2 @@
+Teste de concordancia C6 (semente 20261203, scipy 1.18.1, numpy 2.5.4)
+Conclusao geral: passou em todas

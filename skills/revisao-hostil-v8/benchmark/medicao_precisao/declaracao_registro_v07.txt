@@ -1,0 +1,10 @@
+Data/Hora (sistema): 2026-11-29T17:17:55-03:00
+HEAD: 3f0b8d0
+Declaração 1 (B14): o texto de PROTOCOLO.md v0.7 diz que a confirmação da regra de agregação está pendente. A confirmação foi dada pelo pesquisador e está registrada em registro_prompt_skill_v07.txt. O texto do protocolo não foi alterado nesta declaração; a confirmação vale a partir do registro.
+Declaração 2 (versão da skill): a versão executada é SKILL.md com SHA-256 e068ef8d144495303ba027c9832ae30e2e182d6c03b4e181ddaea4f947e53c51, cópia em prompt_skill_v07.txt. Esta versão não contém o aviso de revisão humana, que será incluído em versão posterior. Qualquer alteração do SKILL.md após este registro gera versão diferente da testada.
+Declaração 3 (pesquisador): os controles foram executados pelo GPT-OSS 120B fora do Antigravity; o Antigravity não verifica essa execução.
+SHA-256:
+  prompt_skill_v07.txt : e068ef8d144495303ba027c9832ae30e2e182d6c03b4e181ddaea4f947e53c51
+  registro_prompt_skill_v07.txt : 5e0fb4374a15599f380ffc94e6e39331cae1a2dcbb50e81686ff09a95d45ef5c
+  PROTOCOLO.md : 0ab36f07f4e87e0d03f03da3fafb95ac6e6646a6000282b550a0220b53be0586
+  congelamento_piloto_v07.txt : aa64b1cb53ae37a4c50b50ccf48d7d7487097e0fafbdb7b2874b3cd2f4bed567

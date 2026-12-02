@@ -1,0 +1,9 @@
+Data/Hora (sistema): 2026-12-02T13:00:32-03:00
+HEAD: 3f0b8d0
+Declaração: v0.10-C4: formula corrigida para identidade, após observação de v0.10-C3. Novo C6 de formula pendente de autorização. Execução do lote pendente. Nenhuma chamada à API.
+SHA-256:
+  adendo_v10C4.txt : 1b795d3bd6765f55bde846007d188f5e7110a3b760b7606562887279c26fbfb2
+  gerar_lote_v10C4.py : f790f66bf041522455d8ceb8e75d924603b0d1f8ea087b9068185943969d97a8
+  lote_v10C4.csv : 1ffc45ea98c958143411a4a763e317adbb20d1c69d0d5e5900189da96d71cdc6
+  REFERENCIAS_v10C.md : a962afe32eb4f4d8a22c73ba7a596bfee4307d2773a594a79c0093ca95df6116
+  PROTOCOLO_v10C2.md : cd4ca74f6faef1a7916d91709fea97ce47a1f94936b8941c4efc36c92d68b93f

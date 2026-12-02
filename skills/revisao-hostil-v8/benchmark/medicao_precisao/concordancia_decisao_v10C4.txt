@@ -1,0 +1,2 @@
+C6 de decisao v0.10-C4 (semente 20261203, scipy 1.18.1, numpy 2.5.4)
+Conclusao: passou em todas (7/7)

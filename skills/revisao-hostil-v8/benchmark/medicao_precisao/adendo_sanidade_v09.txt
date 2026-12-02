@@ -1,0 +1,37 @@
+ADENDO v0.9-A (registrado antes de qualquer nova chamada à API).
+
+Resultados (teste_sanidade_v09.py, critério A5 da v0.9: extratores 3/3 em S1; adjudicadores 12/12 em K1–K4). Nenhum modelo atendeu ao critério.
+
+E1, nvidia/nemotron-3-ultra-550b-a55b:free: 7 linhas no índice = 1 tentativa interrompida (exec 1, HTTP 503, 00:50:14) + 2 rodadas completas de 3 execuções. Rodada 1 (03:12–07:35): 2/3, exec 2 falhou por bloco_origem_invalido. Rodada 2 (07:53–07:55): 2/3, mesma falha. Ambas ficam integralmente no índice.
+
+E2, baidu/ernie-5.5-flash-preview:free: 0/3 (2 json_nao_array_ou_vazio; 1 schema_invalido, bloco_origem_invalido). 3 linhas.
+
+AD1, recursive/flint-v1.0:free: 3/12. K3: 3/3. K1: 0/3 (Q2). K2: 0/3 (Q1 parcial). K4: 0/3 (Q2 em 2 execuções; Q3 em 1). 12 linhas. Fica fora como titular.
+
+AD2, google/gemini-4-neon: não executado. HTTP 402 na primeira chamada, apesar de saldo informado pelo pesquisador. Causa não verificada.
+
+GPT-OSS 120B e DeepSeek v4.1-flash não foram testados nesta versão.
+
+Total: 22 linhas em sanidade_v09/indice_sanidade_v09.csv (SHA-256 bb1940aff4d5c8ba65e4793dd3f71d79229ef53f8aeba8f76dd0e72117b77d3f, informado pelo pesquisador e não verificado pelo Antigravity).
+
+Desvios declarados.
+
+D1. Rodada 2 do E1: reexecução manual pelo pesquisador após a rodada 1 apresentar 1 falha. Sem alteração no script nem no prompt. Ambas as rodadas falharam no critério (2/3 cada).
+
+D2. O texto S1 não tinha o prefixo de bloco P1:. Defeito do fixture, que gerou bloco_origem_invalido nos extratores.
+
+D3. K1 e K4 citavam "teste de Welch", mas o payload não trazia equal_var=false. K2 tinha 7 de 8 valores coincidentes com o bloco, o que levou a resposta parcial. Essas ambiguidades foram identificadas depois de ver os resultados.
+
+D4. AD2 retornou HTTP 402 apesar de saldo informado. Causa não verificada.
+
+D5. O GPT-OSS 120B, extrator da v0.8, não foi testado na sanidade. A afirmação "JSON válido 60/60" da v0.8 não indica payloads úteis: todas as respostas foram [].
+
+Consequências.
+
+Nenhum modelo da v0.9 fica habilitado para extração ou adjudicação.
+
+S1 e K1–K4 originais não serão usados como critério. Ficam como registro de diagnóstico.
+
+Nenhum resultado desta sanidade é usado como medida de precisão, especificidade ou κ.
+
+A continuidade é a v0.9.1 (PROTOCOLO_v091.md), com casos corrigidos congelados por hash antes de qualquer chamada.
