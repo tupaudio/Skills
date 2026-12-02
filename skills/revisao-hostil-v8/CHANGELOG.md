@@ -4,6 +4,20 @@ Consolidação das correções, limites defensivos e fortalecimento dos 21 motor
 
 ---
 
+## v8.1.0 (pendente de release)
+
+### Limitações conhecidas
+
+- **Tolerância absoluta de `reported_p`.** Os motores `t_test_independent` e `t_test_paired` comparam o p-valor calculado com o `reported_p` por tolerância absoluta fixa de 0,01. Com essa regra, o motor não emite achado quando (a) a diferença cruza alpha = 0,05 (caso F07: p calculado ≈ 0,0558 e informado 0,046) ou (b) há grande diferença relativa entre p-valores pequenos (caso F06: p calculado ≈ 0,00155 e informado 0,009). Correção prevista para 8.1.1, com critério único para F06 e F07, validado em casos novos. Até lá, p-valores informados devem ser conferidos manualmente. O caso F07 tem teste `xfail` estrito; o caso F06 é apenas documentado.
+- **Medição de precisão e recall não estabelecida.** A versão 8.0 e o piloto R6 (commit 7677de3) citam precisão de 70% e recall de 100%. Esses números não foram reconciliados com os achados emitidos e não se generalizam. Não são usados como medida de desempenho nesta versão.
+- **Medição com adjudicação por LLM encerrada.** Os pilotos v0.8 e v0.9 foram encerrados por limitação de cobertura de dados individuais e por falha no critério pré-registrado dos adjudicadores (ADENDO v0.8-B e ADENDO v0.9.2-B). Nenhum resultado dessas medições é reportado como precisão, especificidade ou κ.
+- **Camada C (`v0.10-C4`).** Mede o comportamento dos motores determinísticos sobre casos construídos, com resultados descritivos. Não é precisão do sistema sobre artigos reais. A operação `formula` teve a definição de decisão alterada após observação de 20/20 falsos positivos em v0.10-C3; a alteração está declarada no adendo correspondente, e os resultados anteriores foram preservados.
+- **Skill e aviso de uso.** A Regra 3 exige que só motor executado gere `CONFIRMADO`. Quando não houver execução, os achados ficam como `NAO_VERIFICADO`. O aviso de revisão humana foi incluído; o `SKILL.md` foi alterado após os congelamentos v0.8 a v0.10-C4, e o adendo `adendo_skill_sem_execucao.txt` registra os hashes antes e depois.
+- **Reprodutibilidade parcial.** Textos completos de artigos e respostas brutas de modelos ficam fora do repositório, pelo `.gitignore`. Os protocolos citam seus hashes; a verificação exige a cópia local desses diretórios (ver `benchmark/medicao_precisao/README.md`).
+- **Declarações não verificáveis.** Busca do corpus da v0.8 e seleção dos controles não têm consulta registrada; as declarações do pesquisador estão marcadas como tal nos adendos.
+
+---
+
 ## v8.1.0-beta.3 (2026-11-28)
 
 - **`motor_consistencia_cruzada` (`0.3.0-beta.1` -> `0.4.0-beta.1`)**: `location` (string não vazia após `strip`) passou a ser obrigatório em cada observação quando há 2 ou mais observações (**quebra de contrato**: payloads sem `location` ou com `location` `None`/vazio/não-string passam a gerar erro da grandeza com `status: error`, isolado em lote); achados deixam de sair com `"None"` ou `"desconhecido"`. Ordem de validação: `len < 2`, `obs` `dict`, `source_type`, `location`. Em caso de colisão de `node_id` em `graph.nodes`, o motor aplica sufixo ordinal (`#1`, `#2`, ...) apenas aos IDs repetidos (preservando IDs exatos sem sufixo quando não há colisão e evitando arestas degeneradas `from == to`); em divergência assimétrica com `anchor_location == divergent_location`, `acao_recomendada` e `evidencias[*].localizacao` qualificam as fontes pelo `source_type` (ex.: `sim.py (codigo)` e `sim.py (texto)`).
