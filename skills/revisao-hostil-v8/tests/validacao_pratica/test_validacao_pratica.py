@@ -56,6 +56,8 @@ def _strip_keys(obj: Any, excluded: set[str]) -> Any:
     return obj
 
 
+# F07 é snapshot do comportamento atual (limitação conhecida, não desejada).
+# O comportamento desejado está em test_limitacao_conhecida_f07_reported_p_cruza_alpha.
 @pytest.mark.parametrize("caso", _CASES, ids=[c["id"] for c in _CASES])
 def test_validacao_pratica_caso(caso: dict[str, Any]) -> None:
     cid = caso["id"]
@@ -178,3 +180,20 @@ def test_validacao_pratica_caso(caso: dict[str, Any]) -> None:
             "grandeza_f05:p.1#1": 12.0,
             "grandeza_f05:p.1#2": 10.0,
         }
+
+
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason=(
+        "LIMITACAO CONHECIDA (8.1.0): tolerancia absoluta fixa de 0.01 em reported_p "
+        "nao sinaliza divergencia que cruza alpha=0.05 (caso F07). Corrigir na 8.1.1; "
+        "ao corrigir, este teste passa (XPASS) e o marcador deve ser removido."
+    ),
+)
+def test_limitacao_conhecida_f07_reported_p_cruza_alpha() -> None:
+    caso = next(c for c in _CASES if c["id"] == "F07")
+    out = MOTOR_REGISTRY[caso["motor"]].run_motor(caso["payload"])
+    validate_contract(out, "schema_motor.json")
+    # Comportamento desejado: divergência de significância deve gerar achado.
+    assert len(out["achados"]) >= 1
