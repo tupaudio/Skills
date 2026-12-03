@@ -39,13 +39,14 @@ Modo sem execução. Quando não houver ambiente com Python e motores disponíve
    echo '{"operation":"plug_in","expression":"2*x+1","substitutions":{"x":5},"reported_value":12}' | python scripts/engines/motor_matematico.py
    ```
    Isso devolve `discrepancy_detected` (calculado 11, reportado 12).
-4. **Confrontar.** Para cada pista relevante, tente refutar a si mesmo: o autor tem justificativa no texto? É limitação declarada? Descarte falsos positivos e registre o motivo.
-5. **Contestar a tese central** com o melhor contra-argumento que você consegue construir, separado dos achados técnicos.
-6. **Relatório.** Para cada achado: `id`, localização exata, trecho ou valor, prova, impacto, ação corretiva, gravidade (`CRITICO`, `MAIOR`, `MODERADO`, `MENOR`, `INFORMATIVO`) e estado. Termine com: o que foi verificado por motor, o que foi só julgamento, o que ficou `NAO_VERIFICADO`, e a ressalva de não independência.
+4. **Integrar e metaauditar (Fase 8).** Ao concluir a execução dos motores aplicáveis, consolide as saídas JSON com `scripts/engines/motor_integracao.py` (validação de `schema_motor.json`, duplicidades e conflitos) e feche com `scripts/engines/motor_meta.py` (cobertura de motores/portões e critério de parada) — ou execute o pipeline via `scripts/orchestrator.py --config campanha.json --out-dir saida/`.
+5. **Confrontar.** Para cada pista relevante, tente refutar a si mesmo: o autor tem justificativa no texto? É limitação declarada? Descarte falsos positivos e registre o motivo.
+6. **Contestar a tese central** com o melhor contra-argumento que você consegue construir, separado dos achados técnicos.
+7. **Relatório.** Para cada achado: `id`, localização exata, trecho ou valor, prova, impacto, ação corretiva, gravidade (`CRITICO`, `MAIOR`, `MODERADO`, `MENOR`, `INFORMATIVO`) e estado. Termine com: o que foi verificado por motor, o que foi só julgamento, o que ficou `NAO_VERIFICADO`, o resumo de `motor_integracao`/`motor_meta` e a ressalva de não independência.
 
 Estados dos achados (`scripts/common/evidence.py`): `ABERTO`, `EM_ANALISE`, `CONFIRMADO`, `NAO_VERIFICADO`, `REJEITADO`, `FORA_DE_ESCOPO`, `PATCH_PROPOSTO`, `PATCH_APROVADO`, `PATCH_APLICADO`, `FECHADO`. `FECHADO` exige reauditoria após o patch.
 
-## Motores implementados (21)
+## Motores implementados (23)
 
 | Motor | Versão | Verifica | Operações |
 | --- | --- | --- | --- |
