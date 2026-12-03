@@ -479,7 +479,7 @@ motores:
     versao: "0.1.0"
     categoria: integracao_metaauditoria
     fase_alvo: beta.8
-    status: planejado
+    status: implementado
     responsabilidade:
       - validacao_schemas_todos_motores
       - deteccao_duplicidades_e_evidencias_incompativeis
@@ -500,7 +500,7 @@ motores:
     versao: "0.1.0"
     categoria: integracao_metaauditoria
     fase_alvo: beta.8
-    status: planejado
+    status: implementado
     responsabilidade:
       - auditoria_execucao_motores_e_portoes
       - verificacao_desaparecimento_achados

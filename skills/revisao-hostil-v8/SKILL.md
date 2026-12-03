@@ -61,8 +61,10 @@ Estados dos achados (`scripts/common/evidence.py`): `ABERTO`, `EM_ANALISE`, `CON
 | `motor_geometrico` | `0.1.0-beta.3.1` | Sólidos 3D, polígonos, malhas, rotações, tolerâncias, fator de forma | `aabb_collision_3d`, `mesh_quality`, `polygon_2d`, `shell_mass_consistency`, `solid_3d`, `tolerance_stackup`, `validate_rotation_matrix`, `view_factor_coaxial_disks` |
 | `motor_imagem_forense` | `0.1.0-beta.4.1` | Metadados e duplicatas de imagem | `check_image_duplicates`, `inspect_image_forensics` |
 | `motor_incerteza` | `0.2.0-beta.1` | Propagação GUM e Monte Carlo | `monte_carlo`, `propagate_gum` |
+| `motor_integracao` | `0.1.0` | Validação de contratos entre motores, duplicidades e sinalização de conflitos | `integrate_motors` |
 | `motor_linguagem` | `0.1.0-beta.4.1` | Linguagem científica (afirmações absolutas, hedging) | `analyze_language` (entrada: `{"text": ...}`) |
 | `motor_matematico` | `8.1.0-beta.1` | Verificação simbólica/numérica (plug-in de fórmula, derivada, integral, EDO, matrizes, AHP, MPC) | `ahp_matrix`, `differentiate`, `energy_profile`, `formula`, `integrate`, `linear_system`, `matrix`, `mpc_feasibility`, `ode_bvp`, `ode_ivp`, `ode_symbolic`, `plug_in`, `simplify` |
+| `motor_meta` | `0.1.0` | Metaauditoria de cobertura, desaparecimento de achados e critério de parada | `audit_meta` |
 | `motor_metadados` | `0.1.0-beta.5.1` | Metadados do pacote e anonimato | `audit_package_metadata` |
 | `motor_nomenclatura` | `0.1.0-beta.5.1` | Símbolos definidos × usados | `audit_nomenclature` |
 | `motor_normas` | `0.1.0-beta.6.1` | Citação normativa; sem fonte oficial verificada devolve NAO_VERIFICADO | `verify_norm_citation` |
@@ -71,7 +73,7 @@ Estados dos achados (`scripts/common/evidence.py`): `ABERTO`, `EM_ANALISE`, `CON
 | `motor_risco` | `0.1.0-beta.6.1` | Matriz de risco e índice de exposição ocupacional | `evaluate_exposure_index`, `evaluate_risk_matrix` |
 | `motor_temporal` | `0.2.0-beta.5.3` | Cronologia e precedência de eventos | `check_chronology` |
 
-Todos têm CLI. Motores do catálogo ainda **planejados** (Fase 8): `motor_integracao`, `motor_meta`.
+Todos os 23 motores catalogados têm CLI e estão implementados (incluindo `motor_integracao`, `motor_meta` e `scripts/orchestrator.py` da Fase 8).
 
 ## Perfis (7)
 
