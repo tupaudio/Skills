@@ -176,10 +176,10 @@ def valid_fixtures(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
     }
 
 
-def test_programmatic_verification_all_21_engines_use_read_bounded_json() -> None:
-    """Verifica estaticamente por AST que todos os 21 motores chamam read_bounded_json."""
+def test_programmatic_verification_all_23_engines_use_read_bounded_json() -> None:
+    """Verifica estaticamente por AST que todos os 23 motores chamam read_bounded_json."""
     engine_files = sorted(_ENGINES_DIR.glob("motor_*.py"))
-    assert len(engine_files) == 21, f"Esperado exatamente 21 motores, encontrados: {len(engine_files)}"
+    assert len(engine_files) == 23, f"Esperado exatamente 23 motores, encontrados: {len(engine_files)}"
 
     unprotected = []
     for f in engine_files:

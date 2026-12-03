@@ -169,8 +169,17 @@ def test_exit_criterion_four_epistemological_families_execute_without_core_chang
         assert o["status"] == "OK"
 
 
-def test_ach_b6_002_profile_loader_rejects_planned_required_engines_and_negative_inputs(tmp_path: Path) -> None:
-    # Perfil exigindo motor ainda 'planejado' (motor_integracao) deve ser rejeitado!
+def test_ach_b6_002_profile_loader_rejects_planned_required_engines_and_negative_inputs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from scripts.common import profile_loader
+
+    orig_catalog = profile_loader.load_engine_catalog()
+    patched_catalog = dict(orig_catalog)
+    patched_catalog["motor_futuro_planejado"] = {"id": "motor_futuro_planejado", "status": "planejado"}
+    monkeypatch.setattr(profile_loader, "load_engine_catalog", lambda *a, **kw: patched_catalog)
+
+    # Perfil exigindo motor ainda 'planejado' deve ser rejeitado!
     bad_prof = tmp_path / "planned_req.yaml"
     bad_prof.write_text(
         "profile_id: teste_planejado\nprofile_version: '1.0.0'\nprofile_status: active\n"
@@ -178,7 +187,7 @@ def test_ach_b6_002_profile_loader_rejects_planned_required_engines_and_negative
         "domain:\n  name: Teste\n  epistemological_family: exatas_engenharia\n"
         "reasoning_modes: [engineering]\n"
         "gates: [G01]\n"
-        "engines:\n  required: [motor_integracao]\n",
+        "engines:\n  required: [motor_futuro_planejado]\n",
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="ainda não implementados"):
